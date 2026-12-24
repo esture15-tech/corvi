@@ -202,6 +202,8 @@ function render(){
  q('header span').textContent=n+' / '+book.length;q('.tag').textContent=rom[a]+' · '+acts[a];
  q('h1').textContent=title;q('.meta').textContent=n===1?'Низинный Предел · Четырнадцатая зима войны':'Глава '+n+(n<=4?' · Полная версия':' · Расширенная редакция');
  article.innerHTML=n===1?original:parts.map(x=>x==='✦'?'<hr>':'<p>'+x+'</p>').join('');
+ const scene={"12":"<figure><a href=\"assets/corvi-scene-12.webp\"><img src=\"assets/corvi-scene-12.webp\" width=\"627\" height=\"627\" alt=\"Корви в затопленном подвале\"></a><figcaption>12　/　Корви в затопленном подвале</figcaption></figure>","19":"<figure><a href=\"assets/corvi-scene-19.webp\"><img src=\"assets/corvi-scene-19.webp\" width=\"627\" height=\"627\" alt=\"Одна пара наушников на двоих\"></a><figcaption>19　/　Одна пара наушников на двоих</figcaption></figure>","30":"<figure><a href=\"assets/corvi-scene-30.webp\"><img src=\"assets/corvi-scene-30.webp\" width=\"627\" height=\"627\" alt=\"Последний автобус за обрывом\"></a><figcaption>30　/　Последний автобус за обрывом</figcaption></figure>","73":"<figure><a href=\"assets/corvi-scene-73.webp\"><img src=\"assets/corvi-scene-73.webp\" width=\"627\" height=\"627\" alt=\"Два билета и тень в зеркале\"></a><figcaption>73　/　Два билета и тень в зеркале</figcaption></figure>"}[n];
+ if(scene)article.insertAdjacentHTML('afterbegin',scene);
  if(n===book.length)article.insertAdjacentHTML('beforeend','<div id="done">КОНЕЦ ХРОНИКИ</div>');
  q('nav').innerHTML=(n>1?'<a href="'+link(n-1)+'">← Назад</a>':'')+(n<book.length?'<a href="'+link(n+1)+'">Глава '+(n+1)+' →</a>':'<a href="#chapter-1">К началу</a>');
  paragraphs=[...article.querySelectorAll('p')];key='corvi-ruins-'+n;
