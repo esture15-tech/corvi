@@ -1,1 +1,35 @@
-const CACHE="corvi-80-v10";const FILES=["./ruins-01.html","./assets/ruins-0.png","./assets/ruins-1.png","./", "./index.html", "./manifest.webmanifest", "./js/main.js", "./js/reading.js", "./css/style.css", "./css/responsive.css", "./css/animations.css", "./assets/chronicle-04.jpg", "./assets/chronicle-15.jpg", "./assets/chronicle-10.jpg", "./assets/corvi-headache.png", "./assets/crane.svg", "./assets/corvi-happy-memory.png", "./assets/corvi-forest.svg", "./assets/corvi-reference.png", "./assets/chronicle-12.jpg", "./assets/chronicle-09.jpg", "./assets/chronicle-05.jpg", "./assets/chronicle-14.jpg", "./assets/chronicle-01.jpg", "./assets/chronicle-11.jpg", "./assets/chronicle-08.jpg", "./assets/chronicle-06.jpg", "./assets/blackwing.svg", "./assets/chronicle-13.jpg", "./assets/chronicle-16.jpg", "./assets/blackwing-echo.svg", "./assets/chronicle-07.jpg", "./assets/chronicle-02.jpg", "./assets/paper-texture.svg", "./assets/paperworld-destruction.png", "./assets/chronicle-03.jpg", "./assets/corvi-first-encounter.png", "./assets/corvi-blackwing-reference.png", "./assets/corvi-after-disappearance.png"];self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&k.startsWith("corvi-80-")).map(k=>caches.delete(k))))));self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).catch(()=>e.request.mode==="navigate"?caches.match("./index.html"):Response.error())))});
+const CACHE="corvi-80-v11";const FILES=["./ruins-01.html","./assets/ruins-0.png","./assets/ruins-1.png","./", "./index.html", "./manifest.webmanifest", "./js/main.js?v=11", "./js/reading.js?v=11", "./css/style.css", "./css/responsive.css", "./css/animations.css", "./assets/chronicle-04.jpg", "./assets/chronicle-15.jpg", "./assets/chronicle-10.jpg", "./assets/corvi-headache.png", "./assets/crane.svg", "./assets/corvi-happy-memory.png", "./assets/corvi-forest.svg", "./assets/corvi-reference.png", "./assets/chronicle-12.jpg", "./assets/chronicle-09.jpg", "./assets/chronicle-05.jpg", "./assets/chronicle-14.jpg", "./assets/chronicle-01.jpg", "./assets/chronicle-11.jpg", "./assets/chronicle-08.jpg", "./assets/chronicle-06.jpg", "./assets/blackwing.svg", "./assets/chronicle-13.jpg", "./assets/chronicle-16.jpg", "./assets/blackwing-echo.svg", "./assets/chronicle-07.jpg", "./assets/chronicle-02.jpg", "./assets/paper-texture.svg", "./assets/paperworld-destruction.png", "./assets/chronicle-03.jpg", "./assets/corvi-first-encounter.png", "./assets/corvi-blackwing-reference.png", "./assets/corvi-after-disappearance.png"];
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  await cache.addAll(FILES.map(url=>new Request(new URL(url,self.registration.scope),{cache:'reload'})));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  const keys=await caches.keys();
+  const old=keys.filter(key=>key!==CACHE&&key.startsWith('corvi-80-'));
+  await Promise.all(old.map(key=>caches.delete(key)));
+  await self.clients.claim();
+  if(old.length){
+    const base=new URL(self.registration.scope);
+    const tabs=await self.clients.matchAll({type:'window'});
+    await Promise.allSettled(tabs.filter(tab=>{
+      const u=new URL(tab.url);
+      return u.origin===base.origin&&(u.pathname===base.pathname||u.pathname===base.pathname+'index.html');
+    }).map(tab=>tab.navigate(tab.url)));
+  }
+})()));
+self.addEventListener('fetch',event=>{
+  const req=event.request;
+  if(req.method!=='GET'||!req.url.startsWith(self.registration.scope))return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    const saved=await cache.match(req,{ignoreSearch:true});
+    if(req.mode==='navigate'||req.destination==='script'){
+      try{
+        const res=await fetch(req,{cache:'no-cache'});
+        if(res.ok||!saved)return res;
+      }catch{}
+    }
+    return saved||fetch(req);
+  })());
+});
