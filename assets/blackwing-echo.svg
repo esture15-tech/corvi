@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800">
+<defs><linearGradient id="sky" y2="1"><stop stop-color="#39404F"/><stop offset="1" stop-color="#211F26"/></linearGradient></defs>
+<rect width="1400" height="800" fill="url(#sky)"/>
+<circle cx="1080" cy="170" r="120" fill="#63363F"/>
+<g fill="#211F26">
+ <path d="M0 540L60 100 120 540 200 60 270 540 340 150 420 540 500 90 560 540Z"/>
+ <path d="M800 560L860 80 930 560 1000 130 1070 560 1140 70 1220 560 1300 160 1400 560V800H800Z"/>
+</g>
+<!-- paper anomaly, abstract armored mass, no operational mechanics -->
+<g transform="translate(420 250)">
+ <path d="M60 210L130 95 310 50 520 90 650 220 600 390 440 450 180 430 40 330Z" fill="#211F26" stroke="#6E626E" stroke-width="6"/>
+ <path d="M130 95L260 0 390 75 310 180 120 190Z" fill="#39353F" stroke="#A55459" stroke-width="5"/>
+ <path d="M390 75L520 90 610 220 440 230 310 180Z" fill="#39353F" stroke="#6E626E" stroke-width="5"/>
+ <path d="M40 330L180 250 310 330 260 430 180 430Z" fill="#63363F" stroke="#A55459" stroke-width="4"/>
+ <path d="M310 180L440 230 520 390 310 330Z" fill="#211F26" stroke="#6E626E" stroke-width="5"/>
+ <path d="M520 90L650 220 600 390 520 390 440 230Z" fill="#39353F" stroke="#A48C65" stroke-width="4"/>
+ <g fill="#E5D6CA"><path d="M270 190l50-28-15 29 36 8-42 4-12 18-5-21-22-4z"/><path d="M490 285l42-24-14 25 34 8-40 4-10 17-5-20-20-4z"/></g>
+</g>
+<!-- paper shards / cranes -->
+<g fill="#E5D6CA"><path d="M250 260l65-30-24 34 45 10-54 5-15 24-7-28-30-5z"/><path d="M1000 420l70-30-25 34 48 10-58 5-16 24-8-28-32-5z"/><path d="M730 130l48-22-18 25 35 8-42 4-11 17-5-20-22-4z"/></g>
+<g transform="translate(130 370) scale(.5)">
+ <path d="M120 95L70 45 130 58 165 0 190 58 245 18 230 85 280 120 225 145 220 205 170 170 115 205 100 145 45 130Z" fill="#211F26"/>
+ <path d="M90 95L50 120 88 135 70 170 125 150 150 170 165 130 195 155 215 120 180 100 160 72Z" fill="#E5D6CA"/>
+ <path d="M150 80L195 45 215 110 190 155 165 140Z" fill="#211F26"/>
+ <rect x="176" y="88" width="38" height="13" fill="#A55459"/>
+</g>
+<text x="56" y="68" fill="#E5D6CA" font-family="Georgia" font-size="36">ECHO OF THE VANISHED ROADS</text>
+<text x="58" y="105" fill="#A55459" font-family="monospace" font-size="16" letter-spacing="3">ANOMALY CLASS // UNMAPPED</text>
+</svg>

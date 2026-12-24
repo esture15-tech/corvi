@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900">
+<defs><radialGradient id="b"><stop stop-color="#39353F"/><stop offset="1" stop-color="#211F26"/></radialGradient></defs>
+<rect width="900" height="900" fill="url(#b)"/>
+<circle cx="450" cy="450" r="300" fill="none" stroke="#63363F" stroke-width="2" opacity=".55"/>
+<circle cx="450" cy="450" r="245" fill="none" stroke="#A55459" stroke-dasharray="4 14" stroke-width="2" opacity=".55"/>
+<!-- deliberately abstract, nonfunctional relic silhouette -->
+<path d="M390 70H510V260L535 295V650L575 700V790H325V700L365 650V295L390 260Z" fill="#211F26" stroke="#6E626E" stroke-width="5"/>
+<path d="M405 95H495V250H405Z" fill="#39353F" stroke="#A48C65" stroke-width="3"/>
+<path d="M390 300H510V640H390Z" fill="#39353F" stroke="#6E626E" stroke-width="4"/>
+<path d="M420 320H480V620H420Z" fill="#211F26"/>
+<path d="M365 670H535V720H365Z" fill="#63363F" stroke="#A55459" stroke-width="3"/>
+<path d="M325 790H575V830H325Z" fill="#211F26" stroke="#6E626E" stroke-width="4"/>
+<path d="M450 390l-45 38 45-10 45 10z" fill="#E5D6CA"/>
+<path d="M450 420l-25 50 25-15 25 15z" fill="#E5D6CA"/>
+<g fill="#A55459"><path d="M390 275l-42 28 42 18z"/><path d="M510 275l42 28-42 18z"/><path d="M390 590l-35 30 35 15z"/><path d="M510 590l35 30-35 15z"/></g>
+<g fill="#E5D6CA" opacity=".65"><path d="M170 220l55-25-20 27 38 9-45 4-12 20-6-24-25-4z"/><path d="M680 650l55-25-20 27 38 9-45 4-12 20-6-24-25-4z"/></g>
+<text x="450" y="875" text-anchor="middle" fill="#E5D6CA" font-family="Georgia" font-size="28">BLACKWING // RELIC OF LOST ROADS</text>
+</svg>

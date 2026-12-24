@@ -1,0 +1,1 @@
+{"name": "CORVI // THE LAST SECONDS", "short_name": "CORVI", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#151419", "theme_color": "#211f26", "icons": [{"src": "assets/crane.svg", "sizes": "any", "type": "image/svg+xml"}]}
