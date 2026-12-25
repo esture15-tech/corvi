@@ -35,7 +35,7 @@ const scenes=[...document.querySelectorAll('.scene')];
 function changeScene(by){
  scene=(scene+by+scenes.length)%scenes.length;
  scenes.forEach((img,i)=>{img.classList.toggle('selected',scene===i);img.setAttribute('aria-hidden',scene!==i)});
- $('#sceneName').textContent=['01  /  Чёрное крыло','02  /  Среди обломков','03  /  Тишина'][scene];
+ $('#sceneName').textContent=[document.documentElement.classList.contains('winter')?'01  /  Зимняя ночь':'01  /  Чёрное крыло','02  /  Среди обломков','03  /  Тишина'][scene];
 }
 $('#prevScene').onclick=()=>changeScene(-1);$('#nextScene').onclick=()=>changeScene(1);
 const wind=$('#motion-toggle');

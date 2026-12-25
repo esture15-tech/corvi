@@ -1,0 +1,94 @@
+/* December edition */
+.winter-clock[hidden],.winter-clock:not(.celebrate) .winter-wish,
+.winter-clock.celebrate :is(.winter-time,.winter-label){display:none}
+.winter{--frost:#bdd5ee;--star:#f8cf95;--night:#0b1222;--horizon:#0c162b}
+.winter body{--ink:var(--night);--line:#b4cbe933;--paper:#f5ede1;--burgundy:#ffc9a1;background:var(--night)}
+.winter .topbar,.winter body>header,.winter footer{background:#0b1224f5;border-color:#94bad23b}
+.winter .topbar nav a[aria-current],.winter .topbar nav a:hover,.winter .down:hover,.winter footer a:hover{color:var(--star)}
+.winter .topbar nav a[aria-current]:after{background:var(--star)}
+.winter .topbar .motion-toggle{color:var(--frost);border-color:#b1cef448}
+.winter .hero{background:var(--horizon)}
+.winter .hero:after{background:linear-gradient(90deg,#0c162b 0%,#0c162bca 20%,#0c162b45 38%,transparent 53%),linear-gradient(0deg,var(--night),transparent 13%)}
+.winter .hero h1{color:#fff3de;margin:10px 0 7px -.04em;font-size:clamp(84px,10.6vw,172px)}
+.winter .hero .eyebrow,.winter .section-head span{color:var(--star)}
+.winter .hero .eyebrow:before,.winter .section-head span:before{background:linear-gradient(to right,#cc9853,#fff3d4)}
+.winter .hero .subtitle{color:var(--frost);margin-bottom:0;font-size:clamp(12px,1.14vw,19px)}
+.winter .hero .intro{color:#e2e8f4;max-width:21em;font-size:clamp(17px,1.39vw,24px);margin-bottom:24px}
+.winter .button:not(.ghost){background:#a13746;border-color:#d97b71}
+.winter .button:not(.ghost):hover{background:#bc4751}
+.winter .button.ghost,.winter .frames{background:#0b1325b5;border-color:#bbd1ec80}
+.winter .section{background:radial-gradient(ellipse at 87% 0%,#34558b20,transparent 58%)}
+.winter .section-head h2{color:#f7efdf}
+.winter .section-head span:after{content:"✦";color:var(--star);font:13px Georgia}
+.winter .person-copy p,.winter .world-grid p,.winter .profile-copy p,.winter .traits-grid p,.winter .memory-grid p,.winter .split p,.winter .section>p,.winter .profile-details p{color:#cfd9e7}
+.winter .volume,.winter .timeline-detail,.winter .timeline-node,.winter .act-filmstrip figure{background:#111c30}
+.winter .timeline-node:is(:hover,.active){background:#263753;border-color:#deb98b}
+.winter .fairy-lights{position:absolute;inset:0 auto auto -1%;width:min(43%,710px);aspect-ratio:680/114;pointer-events:none;z-index:1;background:url('../assets/garland.svg') center top/contain no-repeat}
+.winter .hero .dust i{background:#e5f4ff;aspect-ratio:1;border-radius:50%;box-shadow:0 0 5px #adceff88;animation-name:snow;opacity:.72}
+.winter .hero .dust i:nth-child(3n){animation-name:flurry}
+.winter .hero .dust i:nth-child(5n){filter:blur(.65px)}
+.winter .dust{mask-image:linear-gradient(90deg,#0005 32%,#000 55%)}
+@keyframes snow{0%{transform:translate(0,-12px)}34%{transform:translate(-3vw,39vh)}70%{transform:translate(2vw,83vh)}100%{transform:translate(-2vw,128vh)}}
+@keyframes flurry{0%{transform:translate(1vw,-12px)}47%{transform:translate(4vw,55vh)}100%{transform:translate(-7vw,128vh)}}
+.winter-clock{width:min(100%,clamp(322px,30vw,498px));font-family:Georgia,serif;text-align:center;padding:0 0 17px;margin:clamp(24px,3.8vh,46px) 0 clamp(20px,3vh,36px);position:relative;color:#fff4d9;background:none;text-shadow:0 2px 12px #080f24}
+.winter-clock:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#e8ba7c99 20%,#e8ba7c99 80%,transparent)}
+.winter-label{font:500 clamp(11px,.85vw,14px)/1.5 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--star)}
+.winter-label:before,.winter-label:after{content:"";height:1px;background:linear-gradient(90deg,transparent,#e8ba7ca6);flex:1}
+.winter-label:after{transform:scaleX(-1)}
+.winter-time{display:grid;grid-template-columns:repeat(4,1fr);margin-top:9px}
+.winter-time span{position:relative;display:grid;justify-items:center;gap:6px;min-width:0}
+.winter-time b{font:400 clamp(44px,4.2vw,72px)/1 'Times New Roman',serif;color:#fff1d2;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.015em}
+.winter-time span+span:before{content:"";position:absolute;top:24%;left:0;width:4px;height:4px;border-radius:50%;background:#dfac74;box-shadow:0 clamp(12px,1.18vw,19px) #dfac74}
+.winter-time small{font:500 clamp(10px,.75vw,13px)/1.3 system-ui,sans-serif;color:var(--frost);letter-spacing:.13em;text-transform:uppercase}
+.winter-wish{font:italic 400 clamp(27px,2.7vw,45px)/1.25 Georgia,serif;color:var(--star)}
+.winter .winter-mini{margin:0 auto 18px;width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 16px;padding:4px 0 12px}
+.winter-mini .winter-time{display:flex;margin:0;gap:16px}
+.winter-mini .winter-time b{font:500 15px/1.5 'Courier New',monospace}
+.winter-mini .winter-time span+span:before{width:3px;height:3px;box-shadow:0 7px #dfac74;left:-9px;top:6px}
+.winter-mini .winter-time small{font-size:9px;letter-spacing:.04em}
+.winter-mini .winter-time span{gap:0}
+.winter-mini .winter-label{font-size:11px;letter-spacing:.09em}
+.winter-mini .winter-wish{font-size:24px}
+.winter body:has(.winter-mini):before{background:linear-gradient(0deg,#0b1222,#0b12227a 75%,#10193495),var(--cover) 76% center /cover}
+.winter body:has(.winter-mini) article{color:#e8e4de}
+.winter #desk,.winter select,.winter .sizes button,.winter #copy,.winter #mark{background:#101a2df2}
+.winter #bar{background:linear-gradient(90deg,#c47579,#f3d09a)}
+@media(min-width:761px){
+ .winter .hero{padding-top:clamp(74px,6.1vw,104px);padding-bottom:90px}
+ .winter .hero-copy{width:40%}
+ .winter .hero .artwork{mask-image:linear-gradient(90deg,transparent,#000 20%),linear-gradient(0deg,transparent,#000 9%,#000 97%,transparent);mask-composite:intersect}
+ .winter .hero .actions{gap:9px}
+ .winter .hero .actions .button{padding-inline:clamp(12px,1.4vw,26px)}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .winter .hero-copy{width:43%}
+ .winter .hero .intro{max-width:19em}
+ .winter .hero .actions .button{padding-inline:10px;font-size:13px}
+ .winter .hero h1{font-size:10vw}
+ .winter .hero .subtitle{font-size:12px}
+ .winter .hero .winter-clock{margin:19px 0}
+ .winter .winter-time small{letter-spacing:.06em}
+}
+@media(max-width:1030px){.winter .topbar nav.open{background:#0b1224}}
+@media(max-width:760px){
+ .winter .hero{padding:clamp(266px,85vw,465px) 6vw 18px}
+ .winter .hero .artwork{height:clamp(284px,90vw,480px)}
+ .winter .artwork .scene:first-child{object-position:90% center}
+ .winter .hero:after{background:linear-gradient(0deg,var(--night),transparent 12%),linear-gradient(0deg,var(--horizon),transparent 13%) top/100% clamp(284px,90vw,480px) no-repeat}
+ .winter .hero .fairy-lights{width:min(60%,320px);left:-6%}
+ .winter .hero h1{margin:0 0 4px;font-size:clamp(59px,16vw,96px);text-align:center}
+ .winter .hero .subtitle{text-align:center;letter-spacing:.38em;margin:0;font-size:11px}
+ .winter .dust{height:clamp(284px,90vw,480px);mask-image:none}
+ .winter .hero .winter-clock{margin:20px auto 16px;width:min(100%,402px);padding-bottom:14px}
+ .winter .winter-label{letter-spacing:.075em;gap:8px;font-size:11px}
+ .winter .hero .winter-time b{font-size:clamp(37px,11vw,52px)}
+ .winter .hero .winter-time span{gap:5px}
+ .winter .hero .winter-time small{letter-spacing:.05em;font-size:10px}
+ .winter .hero .intro{margin:0 auto 19px;font-size:16px;max-width:29em;text-align:center;line-height:1.45}
+ .winter .hero .actions{justify-content:center}
+ .winter .hero .actions .button{padding-inline:9px;font-size:14px}
+ .winter .frames{background:none}
+ .winter .hero .baseline{margin-top:14px;padding-top:5px}
+}
+@media(max-width:370px){.winter .hero .actions .button{font-size:13px;padding:9px 5px}}
+@media(prefers-reduced-motion:reduce){.winter .dust{display:none}}
