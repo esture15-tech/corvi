@@ -1,8 +1,35 @@
 const $=s=>document.querySelector(s);const nav=$('#nav');const menu=$('.menu-toggle');function menuState(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.textContent=open?'×':'☰'}menu.onclick=()=>menuState(!nav.classList.contains('open'));nav.onclick=()=>menuState(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')menuState(false)});
 const timeline=[[0,"Две даты","Тарен и Управление записывают рождение Корви в разные дни.",1],[6,"Школьный подвал","Семья уходит с Мельничной. В школьном журнале Корви замечает странный след.",1],[6,"Последний урок","После обстрела Корви ищет контрольную работу Лиса.",3],[6,"Пропавшая колонна","Тарен уходит с восьмой бригадой. К воротам никого не пускают.",4],[7,"Десять воскресений","После смерти Леи у Корви остаются вырезанные из календаря дни, которые они хотели провести вместе.",5],[8,"Переправа","Мира обещает догнать автобус с детьми к ужину. Через шесть дней на вокзале вывешивают список погибших.",7],[9,"Чёрное крыло","В затопленном узле связи Сера Венн передаёт Корви чехол с винтовкой и семейную книгу.",11],[13,"Воскресная встреча","На четвёртой ступени разрушенного дома Корви находит Рема. Он всё ещё ждёт Тарена.",14],[15,"Первый разговор","Элиан узнаёт на рисунке руки отца. Вместе с Корви он слушает старую запись вокзала.",17],[18,"Планы на двоих","У Корви и Элиана появляется чертёж звуковой библиотеки и два читательских билета.",23],[19,"Северная дуга","Элиан находит документы о закрытии «Тихого коридора». Вечером дома Корви встречает пустая комната.",25],[19,"Семь секунд","На часах над дверью приёмного покоя 06:12:09. Последняя запись врача сделана в 06:12:02.",31],[19,"Письмо","Корви и Нора узнают, где искать Нулевую палату.",44],[20,"Слушания","В день рождения Корви Лига добивается открытых слушаний. Орс даёт показания.",49],[20,"Белый Бор","В архиве стёртого с карт города Корви встречает врача Элиана.",56],[20,"Вторая жизнь","Записка пекаря приводит Корви к дверце в школьной раздевалке.",65]];
-const tl=$('#timeline-list'),td=$('#timeline-detail');timeline.forEach((v,i)=>{const b=document.createElement('button');b.className='timeline-node'+(!i?' active':'');b.innerHTML=`<small>AGE ${v[0]}</small><b>${v[1]}</b>`;b.addEventListener('click',()=>{document.querySelectorAll('.timeline-node').forEach(x=>x.classList.remove('active'));b.classList.add('active');td.innerHTML=`<span>AGE ${v[0]} / EVENT ${String(i+1).padStart(2,'0')}</span><h3>${v[1]}</h3><p>${v[2]}</p><a class="bookref" href="book.html#chapter-${v[3]}">К главе ${v[3]} →</a>`});tl.appendChild(b)});
+const tl=$('#timeline-list'),td=$('#timeline-detail');timeline.forEach((v,i)=>{const b=document.createElement('button');b.className='timeline-node'+(!i?' active':'');b.innerHTML=`<small>${v[0]===0?"РОЖДЕНИЕ":v[0]+" "+(v[0]===1?"год":v[0]<5?"года":"лет")}</small><b>${v[1]}</b>`;b.addEventListener('click',()=>{document.querySelectorAll('.timeline-node').forEach(x=>x.classList.remove('active'));b.classList.add('active');td.innerHTML=`<span>ХРОНОЛОГИЯ · ${String(i+1).padStart(2,'0')}</span><h3>${v[1]}</h3><p>${v[2]}</p><a class="bookref" href="book.html#chapter-${v[3]}">К главе ${v[3]} →</a>`});tl.appendChild(b)});
 const notes=[['ЗАПИСЬ 01 / БЕЗ ДАТЫ','Сегодня я услышала мелодию, которую Элиан пытался восстановить. Он всегда ошибался в третьей ноте. Я поймала себя на том, что ждала его смешка.'],['ЗАПИСЬ 02 / ПОСЛЕ ДОЖДЯ','Мама говорила, что нужно искать маленькие тихие места. Я думала, она говорит о комнате. Теперь понимаю, что иногда это может быть скамейка, чашка чая или человек, который не торопит тебя отвечать.'],['ЗАПИСЬ 03 / АРХИВ','Сегодня в списке вернули три имени. Это не вернуло людей. Но теперь их нельзя будет так легко вычеркнуть.'],['ЗАПИСЬ 04 / НОЧЬ','Я злюсь на Вейра. Я злюсь на тех, кто знал и молчал. И иногда я злюсь на Элиана за то, что он не вернулся. Потом мне становится стыдно. Я знаю, что это несправедливо.'],['ЗАПИСЬ 05 / БИЛЕТ','Синий билет стал почти белым на сгибе. У меня теперь их два. На его билете всё ещё стоит дата возврата. Пятница.'],['ЗАПИСЬ 06 / УТРО','Сегодня купила бумагу для рисунков. Не для архива. Не для списка. Просто потому, что захотела. Маленькое дело. Моё.']];let ni=0;function showNote(){$('#note-meta').textContent=notes[ni][0];$('#note-text').textContent=notes[ni][1];$('#note-count').textContent=String(ni+1).padStart(2,'0')+' / '+String(notes.length).padStart(2,'0')}$('#prev-note').addEventListener('click',()=>{ni=(ni+notes.length-1)%notes.length;showNote()});$('#next-note').addEventListener('click',()=>{ni=(ni+1)%notes.length;showNote()});
-const lb=$('#lightbox'),li=$('#lightbox-img');document.querySelectorAll('.gallery-item').forEach(b=>b.addEventListener('click',()=>{li.src=b.dataset.src;lb.classList.add('open');lb.setAttribute('aria-hidden','false')}));function closeLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');li.src=''}$('.lightbox-close').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});const topBtn=$('#top-button');window.addEventListener('scroll',()=>topBtn.classList.toggle('show',scrollY>450));topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+const lb=$('#lightbox'),li=$('#lightbox-img');
+const triggers=[...document.querySelectorAll('.gallery-item')];
+const images=[...new Map(triggers.map(button=>[button.dataset.src,button])).values()];
+let index=0, touchStart;
+function displayImage(i){
+ index=(i+images.length)%images.length;
+ const target=images[index];
+ li.src=target.dataset.src;
+ li.alt=target.querySelector('img').alt;
+ $('#imageTitle').textContent=(index+1)+' / '+images.length+' · '+li.alt;
+}
+triggers.forEach(b=>b.onclick=()=>{displayImage(images.findIndex(x=>x.dataset.src===b.dataset.src));lb.showModal()});
+$('#backImage').onclick=()=>displayImage(index-1);
+$('#nextImage').onclick=()=>displayImage(index+1);
+$('.lightbox-close').onclick=()=>lb.close();
+lb.onclick=e=>{if(e.target===lb)lb.close()};
+lb.onkeydown=e=>{
+ if(e.key==='ArrowRight')displayImage(index+1);
+ if(e.key==='ArrowLeft')displayImage(index-1);
+};
+li.ontouchstart=e=>{touchStart=e.touches.length===1?e.touches[0]:null};
+li.ontouchend=e=>{
+ if(!touchStart)return;
+ const dx=e.changedTouches[0].clientX-touchStart.clientX, dy=e.changedTouches[0].clientY-touchStart.clientY;
+ if(Math.abs(dx)>Math.max(45,Math.abs(dy)*1.5))displayImage(index+(dx<0?1:-1));
+ touchStart=null;
+};
+const topBtn=$('#top-button');window.addEventListener('scroll',()=>topBtn.classList.toggle('show',scrollY>450));topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 let scene=0;
 const scenes=[...document.querySelectorAll('.scene')];
 function changeScene(by){
@@ -18,12 +45,21 @@ function motion(on){
 let on=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{if(localStorage.getItem('corvi-wind')==='off')on=false}catch{}
 motion(on);wind.onclick=()=>{on=!on;motion(on);try{localStorage.setItem('corvi-wind',on?'on':'off')}catch{}};
-for(let i=0;i<50;i++){
+for(let i=0;i<24;i++){
  const p=document.createElement('i');p.style.cssText='left:'+Math.random()*110+'%;width:'+(1+Math.random()*3)+'px;animation-duration:'+(10+Math.random()*22)+'s;animation-delay:-'+Math.random()*32+'s';$('.dust').append(p)
 }
 
-for(let i=0;i<55;i++){
- const pine=document.createElement('i'),x=i*2-4;
- const h=5+31*Math.pow(Math.abs(x-55)/55,3)+Math.random()*9;
- pine.style.cssText='left:'+x+'%;height:'+h+'%;width:'+h*.31+'%;opacity:'+(0.35+Math.random()*.55);$('.pines').append(pine)
+
+const sections=[...nav.querySelectorAll('a')].map(a=>[a,document.querySelector(a.hash)]);
+let previousLink;
+function showActive(){
+ const selected=sections.filter(([,el])=>el.getBoundingClientRect().top<=112).sort((a,b)=>b[1].offsetTop-a[1].offsetTop)[0];
+ if(previousLink===selected)return;
+ previousLink=selected;
+ for(const pair of sections){
+   if(selected===pair)pair[0].setAttribute('aria-current','location');
+   else pair[0].removeAttribute('aria-current');
+ }
 }
+addEventListener('scroll',showActive,{passive:true});
+showActive();
