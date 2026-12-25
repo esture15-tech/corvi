@@ -319,9 +319,9 @@ q('#fav').onclick=()=>{if(stars.has(current))stars.delete(current);else stars.ad
 function plant(n){
  cabinet();if(slip.open)slip.close();
  let c=clues.find(x=>x[0]===n);if(!c)return;
- let [,word,,title,body]=c,p=paragraphs.find(x=>x.textContent.includes(word));if(!p)return;
- let i=p.textContent.indexOf(word),str=p.textContent;p.textContent=str.slice(0,i);
- let btn=make(p,'button',word);btn.className='clue'+(found.has(n)?' found':'');btn.setAttribute('aria-haspopup','dialog');p.append(str.slice(i+word.length));
+ let [,word,,title,body]=c,p=paragraphs.find(x=>normalize(x.textContent).includes(normalize(word)));if(!p)return;
+ let str=p.textContent,i=normalize(str).indexOf(normalize(word));if(i<0)return;let marked=str.slice(i,i+word.length);p.textContent=str.slice(0,i);
+ let btn=make(p,'button',marked);btn.className='clue'+(found.has(n)?' found':'');btn.setAttribute('aria-haspopup','dialog');p.append(str.slice(i+marked.length));
  btn.onclick=()=>{found.add(n);keep('finds',found);btn.classList.add('found');cabinet();slip.replaceChildren();make(slip,'h2',title);make(slip,'p',body);
  if(q('#tally').textContent==='16 / 16'){let det=make(slip,'details','');make(det,'summary','✦ '+lastNote[0]);make(det,'p',lastNote[1])}
  make(slip,'button','К тексту').onclick=()=>slip.close();slip.showModal()}
