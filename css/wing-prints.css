@@ -1,0 +1,11 @@
+#blackwing-series{scroll-margin-top:94px;margin:36px 0 42px}
+#gallery h3.plate-heading{font:normal clamp(24px,3vw,38px)/1.2 Georgia,serif;color:var(--paper);margin:0 0 22px;display:flex;align-items:center;gap:20px}
+#gallery h3.plate-heading:after{content:'';flex:1;height:1px;background:var(--line)}
+.wing-prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(16px,2vw,32px)}
+.wing-prints button.gallery-item{display:block;width:100%;border:0;background:transparent;padding:0}
+.wing-prints button.gallery-item img{display:block;width:100%;height:auto;object-fit:contain;aspect-ratio:1672/941;transform:none}
+.wing-prints button.gallery-item span{padding:13px 0 0;display:flex;align-items:center;gap:13px;font:normal clamp(17px,1.55vw,22px)/1.3 Georgia,serif;color:var(--paper);letter-spacing:0}
+.wing-prints button.gallery-item i,.wing-prints button.gallery-item span:after{font:13px monospace;color:#e5a89d}
+.wing-prints button.gallery-item span:after{content:'⤢';margin-left:auto;font-size:20px}
+.wing-prints button.gallery-item:hover span,.wing-prints button.gallery-item:focus-visible span{color:#ffb8a7}
+@media(max-width:680px){.wing-prints{grid-template-columns:1fr;gap:25px}.wing-prints button.gallery-item span{padding-top:8px}#blackwing-series{margin:28px 0 36px}}
