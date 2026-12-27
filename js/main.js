@@ -7,12 +7,24 @@ const triggers=[...document.querySelectorAll('.gallery-item')];
 const images=[...new Map(triggers.map(button=>[button.dataset.src,button])).values()];
 
 let index=0, touchStart;
+// Keep the original URL on the button for the sequence in the archive.
+function showBackup(img,button){
+ const backup=button?.dataset.fallback;
+ if(backup && img.getAttribute('src')===button.dataset.src) img.src=backup;
+}
+for(const button of triggers){
+ if(!button.dataset.fallback)continue;
+ const thumb=button.querySelector('img');
+ thumb.addEventListener('error',()=>showBackup(thumb,button));
+ if(thumb.complete && !thumb.naturalWidth)showBackup(thumb,button);
+}
+li.addEventListener('error',()=>showBackup(li,images[index]));
 function displayImage(i){
  index=(i+images.length)%images.length;
  const target=images[index];
  const thumb=target.querySelector("img");
  li.width=Number(thumb.getAttribute("width"));li.height=Number(thumb.getAttribute("height"));
- li.src=target.dataset.src;
+ li.src=thumb.getAttribute('src')===target.dataset.fallback ? target.dataset.fallback : target.dataset.src;
  li.alt=target.querySelector('img').alt;
  $('#imageTitle').textContent=(index+1)+' / '+images.length+' · '+li.alt;
 }
