@@ -1,0 +1,202 @@
+/* Images use their intrinsic sizes. Only the opening scene and the
+   decorative chapter headers have a separate, art-directed crop. */
+.section {
+  --gutter: clamp(18px, 2.4vw, 36px);
+  padding-inline:max(5vw, calc((100% - 1320px) / 2));
+  max-width:none;
+}
+.section :is(h2,h3,p,dd,figcaption) {overflow-wrap:anywhere}
+.section h3,.section figcaption {text-wrap:pretty}
+.section :is(.gallery-item,.plate) {
+  min-width:0; width:100%; align-self:start; margin:0;
+  padding:0; border:0; background:none; cursor:zoom-in;
+}
+.section .plate {display:block}
+.section .gallery-item img,
+.section .destruction-grid .gallery-item img,
+.section .profile-portrait .gallery-item img,
+#art-gallery .gallery-item img {
+  display:block; width:100%; height:auto; max-height:none;
+  object-fit:contain; aspect-ratio:auto; background:none; transform:none;
+}
+.section .gallery-item:focus-visible {outline-offset:4px}
+.section .gallery-item:hover img {filter:brightness(1.055)}
+/* Preserve all four corners of the reference sheet, including the rifle. */
+.profile-layout {grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);gap:var(--gutter)}
+.profile-portrait figcaption {padding:10px 0 0;font:italic 16px/1.45 Georgia,serif}
+.profile-copy dl {margin:0;gap:12px}
+.profile-copy .profile-facts div {padding:12px 0}
+.profile-copy p {margin:18px 0 0}
+.profile-facts dd {font-size:clamp(16px,1.35vw,20px)}
+.profile-details {margin-top:var(--gutter)}
+.person-card {grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:var(--gutter);align-items:center}
+.person-copy p:last-child,.split p:last-child {margin-bottom:0}
+.person-art {position:static;display:block}
+.art-frame,.person-art {width:100%;min-width:0}
+.split {gap:var(--gutter);margin-block:var(--gutter);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.split h3 {margin:0 0 .55em}
+#blackwing .quote-band,.section .notebook {
+ background:transparent; border:0; border-block:1px solid var(--line); padding:clamp(20px,3vw,44px) 0;
+}
+#blackwing .quote-band {color:var(--paper);text-wrap:balance;cursor:pointer}
+#blackwing .quote-band:focus-visible {outline:1px solid var(--burgundy)}
+.notebook p {margin:1em auto;text-wrap:pretty}
+#scale .destruction-grid {
+ grid-template-columns:minmax(0,1fr) minmax(0,1.506fr) minmax(0,1.777fr);
+ gap:clamp(12px,1.7vw,24px);align-items:start;
+}
+#scale figcaption {padding:12px 0 0;text-wrap:balance}
+#scale .actions {column-gap:24px;row-gap:12px;line-height:1.55}
+/* The text and the main point of interest occupy separate areas. */
+#chapters .booknav {display:flex;flex-wrap:wrap;gap:12px}
+.book-length-meter i {width:64%}
+@media (max-width:640px) {.book-length-meter {order:3;flex:0 0 100%}}
+.volume summary {
+  grid-template-columns:minmax(0,1fr) auto;
+  min-height:clamp(122px,11.4vw,176px);padding:20px clamp(22px,3vw,42px);
+}
+.volume summary .panorama {
+ position:absolute;z-index:-2;inset:0;width:100%;height:100%;
+ display:block;object-fit:cover;object-position:76% 50%;
+}
+.volume summary::before {
+ background:linear-gradient(90deg,#0e0e18e6,#11111bc9 34%,#12111a00 66%,transparent 86%,#11111b77);
+ transform:none;transition:none;
+}
+.volume summary:hover::before {transform:none}
+.volume summary .caption,.volume summary strong {grid-column:1}
+.volume summary strong {max-width:65%;font-size:clamp(25px,2.4vw,39px);line-height:1.12;overflow-wrap:anywhere}
+.volume summary .caption {grid-row:1}
+.volume summary strong {grid-row:2}
+.volume summary::after {width:36px;height:36px;grid-row:1/3}
+.volume[open] .links {padding-top:16px}
+.links a {min-width:0}
+/* The same series always has the same gutter and caption baseline. */
+#gallery .plate-heading {margin:clamp(34px,4vw,64px) 0 20px}
+#gallery #blackwing-series {margin:0}
+#gallery #blackwing-series .plate-heading {margin-top:0}
+#gallery .wing-prints,#gallery .corvi-scenes,#art-gallery {
+ gap:var(--gutter);align-items:start;margin:0;
+}
+#gallery .corvi-scenes {grid-template-columns:repeat(4,minmax(0,1fr))}
+#gallery .corvi-scenes a {border:0; padding:12px 0 0}
+#gallery :is(.wing-prints,#art-gallery) .gallery-item span,#gallery .corvi-scenes a {
+ font:normal clamp(16px,1.45vw,22px)/1.35 Georgia,serif;color:#e8dcd5;letter-spacing:0;
+}
+#gallery .gallery-item:is(:focus-visible,:hover) span,#gallery .corvi-scenes a:hover {color:var(--burgundy)}
+#art-gallery {grid-template-columns:repeat(2,minmax(0,1fr))}
+#art-gallery button span {display:flex;align-items:baseline;gap:10px;padding:12px 0 0;margin:0}
+#art-gallery .gallery-item span i {margin:0;color:var(--burgundy)}
+#art-gallery button:last-child {grid-column:1 / -1}
+#gallery .back-to-acts {display:inline-block;margin-top:30px}
+#field-notes .field-card {display:block;border-top:1px solid var(--line);padding-top:20px}
+#field-notes .field-grid {gap:var(--gutter)}
+#field-notes .field-copy {display:flex;flex-direction:column;align-items:start;height:100%}
+#field-notes .field-copy a {margin-top:auto}
+#field-notes .field-copy p {font:18px/1.55 Georgia,serif;max-width:32em}
+.finds-panel {border-block:1px solid var(--line);padding:26px 0;margin:20px 0 32px}
+#collected {font:13px/1.5 monospace;letter-spacing:.1em;color:var(--burgundy)}
+.lightbox[open] {display:grid;place-items:center;align-content:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px;height:100dvh}
+#lightbox-img {width:auto;height:auto;max-height:100%;max-width:100%;min-width:0;object-fit:contain}
+.lightbox .viewer {gap:12px}
+.lightbox .viewer button {flex:none}
+#imageTitle {overflow-wrap:anywhere}
+@media(min-width:761px) {
+ .hero .artwork .scene:nth-child(n+2) {left:auto;right:0;width:65%;object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(0deg,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
+ .hero .artwork .scene:first-child {object-fit:contain;object-position:right center}
+ .hero .baseline {bottom:16px}
+}
+@media(max-width:1120px) {
+ .profile-layout {grid-template-columns:1fr}
+ .profile-copy {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--gutter)}
+ .profile-copy p {margin:0}
+ .volume summary strong {max-width:70%}
+ #gallery .corvi-scenes {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:960px) {
+ .person-card,.split {align-items:start}
+ .person-art,.art-frame {position:sticky;top:82px}
+ #scale .destruction-grid {grid-template-columns:1fr 1.506fr}
+ #scale .destruction-grid figure:last-child {grid-column:1/-1}
+}
+@media(max-width:760px) {
+ .section {--gutter:20px;padding-block:44px}
+ .profile-copy,.person-card,.split {grid-template-columns:minmax(0,1fr)}
+ .person-art,.art-frame {position:static}
+ .split .art-frame {order:-1}
+ .profile-facts div {min-width:0}
+ .profile-facts dd {margin:6px 0 0}
+ .section-head h2 {font-size:clamp(31px,7vw,45px)}
+ .section .person-card {padding-top:22px}
+ .hero .artwork .scene:first-child {object-position:96% 50%}
+ .winter .hero .artwork .scene:first-child {object-position:93% 50%}
+ .hero .artwork .scene:nth-child(2) {object-position:56% 50%}
+ .hero .artwork .scene:nth-child(3) {object-position:47% 50%}
+ .hero .artwork .scene {mask-image:none}
+ .volume summary {
+   --strip:clamp(76px,15vw,108px);min-height:0;
+   padding:calc(var(--strip) + 10px) 16px 18px;gap:7px 12px;
+ }
+ .volume summary .panorama {height:var(--strip);object-position:77% center}
+ .volume summary::before {height:var(--strip);background:linear-gradient(0deg,#191820,transparent 28%)}
+ .volume summary strong {max-width:none;font-size:clamp(21px,5.6vw,27px)}
+ .volume summary::after {width:31px;height:31px;font-size:21px}
+ .volume .caption {gap:8px;flex-wrap:wrap}
+ .volume small:after {width:15px;margin-left:8px}
+ .volume .range,.volume small {font-size:12px}
+ .links a {padding-inline:3px}
+ #gallery .corvi-scenes {gap:18px 12px}
+ #gallery .corvi-scenes a {font-size:15px}
+ #gallery .plate-heading {font-size:clamp(24px,5vw,32px)}
+ .lightbox[open] {padding:58px 12px 12px}
+ .lightbox .viewer {font-size:14px;gap:8px}
+}
+@media(max-width:680px) {
+ #art-gallery {grid-template-columns:minmax(0,1fr)}
+ #gallery .wing-prints,#art-gallery {row-gap:26px}
+}
+@media(max-width:540px) {
+ #scale .destruction-grid {grid-template-columns:minmax(0,1fr);gap:22px}
+ #gallery .corvi-scenes {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #gallery .corvi-scenes a {padding-top:8px}
+ .section p {font-size:17px}
+}
+@media(max-width:359px) {
+ #gallery .corvi-scenes {grid-template-columns:1fr}
+ .volume summary {padding-inline:12px}
+ .volume .caption {gap:6px}
+ .volume small:after {display:none}
+}
+/* Reader: each illustration stays in the flow, at its own ratio. */
+.reader {width:min(90%,1170px)}
+.reader article figure {
+  display:block;float:none;clear:both;width:100%;margin:1.8em auto 2em;
+  max-width:100%;border:0;background:none;overflow:visible;
+}
+.reader article figure:first-child {margin-top:0}
+.reader figure a {display:block;cursor:zoom-in;background:none}
+.reader article figure img {display:block;width:100%;height:auto;min-height:0;aspect-ratio:auto;object-fit:contain;border:0}
+.reader article figure:has(img[width="627"]) {max-width:min(100%,520px,72svh)}
+.reader article figcaption {font:14px/1.5 Georgia,serif;letter-spacing:.012em;color:#c7babb;padding:10px 0 0;text-align:center;text-wrap:balance}
+.reader article .act-scene {margin-bottom:1.6em}
+.reader article .act-scene img {height:clamp(78px,11vw,120px);object-fit:cover;object-position:76% center}
+.reader .act-scene figcaption {display:none}
+.reader .tag {display:flex;align-items:center;gap:12px}
+.reader .tag:before {content:"";height:1px;width:28px;flex:none;background:currentColor}
+.reader .title {padding-bottom:24px}
+.reader .title h1 {margin-block:14px}
+.plate-viewer {width:100%;max-width:none;max-height:100dvh;padding:14px}
+.plate-viewer[open] {display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;gap:12px;height:100dvh}
+.plate-viewer img {max-width:100%;max-height:100%;min-height:0;min-width:0;width:auto;height:auto;object-fit:contain}
+body:has(.plate-viewer[open]) {overflow:hidden}
+@media(max-width:560px) {
+ .reader article figure {margin-block:1.5em}
+ .reader article .act-scene img {height:clamp(68px,19vw,90px)}
+ .reader .tag {margin-top:26px;letter-spacing:.09em}
+ .reader .share {display:grid;grid-template-columns:1fr auto auto;gap:6px}
+ .reader .share button {padding-inline:9px}
+ .reader .share a {font-size:13px}
+}
+
+@media(max-width:760px){.volume[data-act="2"] .panorama{object-position:88% center}}
+@media(min-width:1031px) and (max-width:1250px){.topbar{padding-inline:3vw;gap:14px}.topbar nav{gap:1.3vw}.topbar nav a{font-size:13px}}

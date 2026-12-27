@@ -5,10 +5,13 @@ const notes=[['ЗАПИСЬ 01 / БЕЗ ДАТЫ','Сегодня я услыш�
 const lb=$('#lightbox'),li=$('#lightbox-img');
 const triggers=[...document.querySelectorAll('.gallery-item')];
 const images=[...new Map(triggers.map(button=>[button.dataset.src,button])).values()];
+
 let index=0, touchStart;
 function displayImage(i){
  index=(i+images.length)%images.length;
  const target=images[index];
+ const thumb=target.querySelector("img");
+ li.width=Number(thumb.getAttribute("width"));li.height=Number(thumb.getAttribute("height"));
  li.src=target.dataset.src;
  li.alt=target.querySelector('img').alt;
  $('#imageTitle').textContent=(index+1)+' / '+images.length+' · '+li.alt;
