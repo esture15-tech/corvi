@@ -12,7 +12,7 @@ header,footer{background:#121119eb;backdrop-filter:blur(14px);border-color:#e1cf
 .act-scene img{display:block;width:100%;height:auto;min-height:104px;object-fit:cover;object-position:77% center}
 .act-scene figcaption{padding:9px 13px;color:#c9b8b8;font:11px/1.5 monospace;letter-spacing:.08em}
 </style><link rel="stylesheet" href="css/winter.css"><link rel="stylesheet" href="css/plates.css?v=38">
-<header><a href="index.html"><svg aria-hidden="true" viewBox="0 0 56 48" width="42" height="38"><path fill="#f3e8de" d="M1 4l21 11 8 15-15-6zm54 1L41 26 26 34l9-19z"/><path fill="#c34653" d="M1 4l26 22 4 9-16-11zm54 1L28 30l-5 15 13-13z"/><path fill="#ffe5d4" d="M18 18l11-2 6 6-7 11-2-13z"/></svg>CORVI</a><span>01 / 273</span><button id="mark">Закладка</button><div id="bar"></div></header>
+<link rel="stylesheet" href="css/flight.css"><header><a href="index.html"><svg aria-hidden="true" viewBox="0 0 56 48" width="42" height="38"><path fill="#f3e8de" d="M1 4l21 11 8 15-15-6zm54 1L41 26 26 34l9-19z"/><path fill="#c34653" d="M1 4l26 22 4 9-16-11zm54 1L28 30l-5 15 13-13z"/><path fill="#ffe5d4" d="M18 18l11-2 6 6-7 11-2-13z"/></svg>CORVI</a><span>01 / 273</span><button id="mark">Закладка</button><div id="bar"></div></header>
 <main class="reader"><div class="title"><div class="contents"><label for="pick">Оглавление · 273 главы</label><select id="pick"></select><a hidden id="resume"></a><div class="share"><a href="index.html#chapters">Все акты</a><button type="button" id="copy">Ссылка на главу</button><div class="sizes"><button id="smaller" aria-label="Уменьшить шрифт">А−</button><button id="larger" aria-label="Увеличить шрифт">А+</button></div></div><details id="desk"><summary>Поиск и тайный архив <span id="tally"></span></summary>
 <label for="needle">Поиск по 273 главам · в результатах возможны спойлеры</label>
 <input id="needle" type="search" placeholder="Имя, фраза или номер главы" autocomplete="off">
@@ -334,4 +334,4 @@ function plant(n){
 if(new URLSearchParams(location.search).has('archive')){desk.open=true;if(found.size===16)requestAnimationFrame(()=>{let row=q('#drawers').lastElementChild;row.open=true;row.scrollIntoView({block:'center'})})}
 addEventListener('hashchange',render);addEventListener('scroll',progress);addEventListener('load',progress);render();setSize(size);
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js')
-</script></html>
+</script><script src="js/flight.js"></script></html>

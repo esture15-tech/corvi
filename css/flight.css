@@ -1,0 +1,118 @@
+/* Складки */
+#paper-cut{position:fixed;inset:0;display:none;pointer-events:none;overflow:hidden;isolation:isolate;z-index:2000;contain:strict}
+#paper-cut.take{display:block}
+#paper-cut i{position:absolute;inset:-1% -19%;will-change:transform;clip-path:polygon(5% 0,95% 0,88% 25%,100% 14%,90% 51%,97% 47%,87% 90%,93% 100%,8% 100%,14% 67%,2% 83%,10% 40%,0 48%);animation:cut-wipe .66s cubic-bezier(.68,0,.3,1) both;background:linear-gradient(112deg,#702332,#f48060 28%,#bf2133 68%,#460f24)}
+#paper-cut i:nth-child(2){animation-delay:.045s;background:linear-gradient(118deg,#331021,#391722 42%,#68202a 42.1%,#431622)}
+#paper-cut i:nth-child(3){animation-delay:.085s;background:linear-gradient(143deg,#100d18,#20111d 40%,#150e19 40.1%,#100c14)}
+#paper-cut i:nth-child(4){animation-delay:.12s;background:linear-gradient(130deg,#371727 22%,#251120 22.1%,#160f19 51%,#200f1c 51.1%,#110f17);opacity:.85}
+#paper-cut.returning i{animation-direction:reverse}
+#paper-cut div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;animation:mark-fly .78s both;color:#fff0d6;text-align:center;padding:0 6vw}
+#paper-cut svg{width:clamp(74px,9vw,146px);filter:drop-shadow(0 6px 12px #ec384331)}
+#paper-cut span{font:clamp(22px,2.4vw,36px)/1.14 Georgia,serif}
+@keyframes cut-wipe{0%{transform:translateX(-104%)}37%,61%{transform:translateX(0)}100%{transform:translateX(104%)}}
+@keyframes mark-fly{0%,16%{opacity:0;transform:translate(-9vw,6vh) rotate(-8deg) scale(.8)}38%,61%{opacity:1;transform:none}85%,100%{opacity:0;transform:translate(10vw,-6vh) rotate(5deg) scale(1.05)}}
+html:has(#paper-cut.take){scroll-behavior:auto!important}
+main>section[tabindex="-1"]:focus,#blackwing-series[tabindex="-1"]:focus{outline:none}
+#home .flight-air{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.flight-air i{position:absolute;top:var(--y);left:-80px;width:var(--w);height:calc(var(--w)*.38);animation:paper-wind var(--period) var(--delay) linear infinite}
+.flight-air i:after{content:'';position:absolute;inset:0;background:linear-gradient(168deg,#ffe4b9 48%,#ca725e 50%);clip-path:polygon(0 64%,72% 5%,100% 28%,28% 100%,41% 65%);animation:radial-drift 4.2s ease-in-out infinite alternate}
+.flight-air i:nth-child(2n):after{background:linear-gradient(168deg,#b92d43 48%,#76182c 50%);animation-delay:-2.3s}
+@keyframes paper-wind{0%{transform:translate(0,-6vh);opacity:0}15%,80%{opacity:.74}50%{transform:translate(55vw,8vh)}100%{transform:translate(116vw,-10vh);opacity:0}}
+@keyframes radial-drift{0%{transform:rotate(-25deg) scaleY(.5)}60%{transform:rotate(22deg) scaleY(1.2)}100%{transform:rotate(47deg) scaleY(.28)}}
+#home .artwork{will-change:translate}
+#home .previews button{transition:filter .25s,transform .28s,opacity .28s}
+#home .actions .button:before{content:'';position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(113deg,transparent 30%,#fff3d635,transparent 70%);transition:transform .65s;pointer-events:none}
+#home .actions .button:is(:hover,:focus-visible):before{transform:translateX(120%)}
+.topbar .brand svg{transition:transform .45s}
+.topbar .brand:hover svg{transform:translate(4px,-4px) rotate(13deg)}
+#home h1 path{transform-box:fill-box;transform-origin:center}
+#home h1 svg:hover path{animation:lit-ink .75s both;animation-delay:calc(var(--idx,0)*90ms)}
+#home h1 path:nth-child(2){--idx:1}#home h1 path:nth-child(3){--idx:2}#home h1 path:nth-child(4){--idx:3}#home h1 path:nth-child(5){--idx:4}
+@keyframes lit-ink{50%{transform:translateY(-4px);filter:drop-shadow(0 0 7px #ff87569e)}}
+#gallery .gallery-item{transition:translate .39s ease,filter .34s;isolation:isolate}
+#gallery .gallery-item:hover{translate:0 -4px;filter:drop-shadow(0 10px 12px #0005)}
+#gallery .gallery-item img{transition:filter .36s,transform .45s}
+#chapters .volume[open] .links{animation:leaf-in .38s both;transform-origin:top}
+@keyframes leaf-in{from{opacity:0;transform:perspective(950px) rotateX(-6deg) translateY(-10px)}to{opacity:1;transform:none}}
+#lightbox[open]::backdrop,#prologue[open]::backdrop{animation:curtain-in .28s both}
+@keyframes curtain-in{from{opacity:0}to{opacity:1}}
+.flight-far :is(.flight-air i,.dust i,.fold-bird svg){animation-play-state:paused!important}
+@media(max-width:760px){#home .flight-air{height:var(--art)}.flight-air i:nth-child(2n){display:none}}
+@media(prefers-reduced-motion:reduce){.flight-air,#paper-cut.take{display:none!important}html{scroll-behavior:auto!important}body *,body *:before,body *:after{animation:none!important;transition:none!important}}
+.no-motion .flight-air,.no-motion #paper-cut.take{display:none}
+html:has(body.no-motion){scroll-behavior:auto!important}
+.no-motion *,.no-motion *:before,.no-motion *:after{animation:none!important;transition:none!important}
+/* Скрытые билеты */
+#home .fold-bird,.ph-view .fold-bird,.atlas-paper .fold-bird{background:transparent;position:absolute;isolation:isolate;min-width:44px;min-height:44px;width:clamp(44px,4.7vw,87px);display:grid;place-items:center;z-index:4;border:0;padding:0;cursor:pointer;transform:translate(-50%,-50%) rotate(-12deg)}
+.fold-bird svg{width:93%;overflow:visible;filter:drop-shadow(0 3px 4px #310e1b70) drop-shadow(0 0 11px #ffb4565e);animation:bird-lift 4.8s ease-in-out infinite;transition:scale .3s}
+.fold-bird i{position:absolute;background:radial-gradient(closest-side,#ffebbf55,transparent);inset:-60%;z-index:-1;pointer-events:none}
+.fold-bird i:before,.fold-bird i:after{content:'';position:absolute;width:10%;height:17%;background:#fff4c9;clip-path:polygon(50% 0,58% 40%,100% 50%,58% 59%,50% 100%,42% 59%,0 50%,42% 40%);left:23%;top:32%;animation:fleck 3s infinite}
+.fold-bird i:after{left:66%;top:49%;animation-delay:-1.6s}
+.fold-bird.bird-found i{display:none}
+.fold-bird.bird-found svg{filter:drop-shadow(0 3px 4px #15061344) saturate(.35)}
+.fold-bird:hover svg,.fold-bird:focus-visible svg{scale:1.26}
+.fold-bird:focus-visible{outline:2px solid #fff4c9;outline-offset:3px}
+#home .bird-0{left:49%;top:16%;width:clamp(54px,5vw,110px)}
+#phonotheque .bird-1{left:61%;top:24%;width:7.7%}
+#field-notes .bird-2{left:52%;top:16%;width:8%}
+#field-notes .bird-2 svg{filter:drop-shadow(0 2px 3px #442321ac) saturate(1.7)}
+@keyframes bird-lift{0%,100%{transform:translateY(3%) rotate(-6deg)}50%{transform:translateY(-13%) rotate(9deg)}}
+@keyframes fleck{0%,70%,100%{transform:scale(.1);opacity:0}83%{opacity:1;transform:scale(1.1)}}
+body:has(#folded-pass[open]){overflow:hidden}
+#folded-pass{position:fixed;inset:0;margin:auto;padding:0;width:min(504px,92vw);max-width:96vw;max-height:92dvh;background:none;border:0;overflow:auto;overscroll-behavior:contain;color:#311b23;text-align:left}
+#folded-pass[open]{animation:ticket-reveal .43s cubic-bezier(.15,.83,.3,1) both}
+#folded-pass[open]::backdrop{background:#0d0911d9;backdrop-filter:blur(8px);animation:curtain-in .23s both}
+#folded-pass [hidden]{display:none!important}
+#folded-pass button{font:500 15px/1.3 system-ui;background:none;border:none;padding:0;cursor:pointer;color:inherit}
+#folded-pass button:focus-visible,#folded-pass input:focus-visible{outline:2px solid #ed7962;outline-offset:2px}
+.fold-shell{position:relative}
+#folded-pass .pass-close{position:absolute;top:7px;right:9px;color:#ffedce;width:40px;height:40px;line-height:1;font:28px Georgia;z-index:5}
+.pass-paper{background:repeating-linear-gradient(121deg,#fff1ce2e 0 1px,transparent 1px 5px),linear-gradient(112deg,#ddbc95,#fae4bf 40%,#f6dab7 70%,#dbb58a)}
+.ticket-head,.pass-footer span,.pass-sign{font:600 12px/1.4 monospace;letter-spacing:.11em;text-transform:uppercase}
+.ticket-head{padding:0 62px 0 7%;height:54px;background:#802534;color:#ffedce;display:flex;align-items:center;justify-content:space-between}
+.ticket-head b{font-size:16px}
+.ticket-body{padding:24px 8%}
+.ticket-stamps{display:flex;gap:14px}
+#folded-pass .ticket-stamps button{width:52px;height:52px;border-radius:50%;border:1.5px solid #812335;display:grid;place-content:center;background:#f5ddb6}
+.ticket-stamps svg{width:38px;filter:drop-shadow(1px 1px 0 #6216299c)}
+#folded-pass .ticket-stamps button[aria-pressed=true]{background:#922a37;box-shadow:0 0 0 2px #f4d8b5,0 0 0 3px #922a37}
+#folded-pass .ticket-stamps button:disabled{opacity:.42;filter:grayscale(1);border-style:dashed;cursor:default}
+#folded-pass h2{color:#361d25;font:normal clamp(31px,4vw,47px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:19px 0 10px}
+#folded-pass p{margin:0;color:#452935;font:19px/1.48 Georgia,serif}
+.pass-tear{height:1px;border-top:2px dashed #71412c6b;margin:0 5%}
+.pass-footer{padding:22px 8% 30px}
+.pass-footer span{color:#802332}
+#folded-pass .pass-footer p{margin:8px 0 17px;font-size:17px}
+#folded-pass .pass-go{background:#862438;color:#fff4da;padding:14px 21px}
+#folded-pass .pass-go:hover{background:#a82d38}
+@keyframes ticket-reveal{from{transform:translateY(40px) rotate(4deg) scale(.93);opacity:0}to{transform:none;opacity:1}}
+#folded-pass.aboard{width:min(1200px,94vw);background:#201419;color:#ffe9ce;box-shadow:0 19px 80px #0009;border:1px solid #9a6952}
+.pass-stage{background:linear-gradient(135deg,#472633,#24131b 38%,#3e2524);padding:clamp(8px,1.3vw,20px)}
+.pass-window{position:relative;overflow:hidden;border-radius:27px;border:4px solid #1e131b;box-shadow:0 1px 0 #a57752,0 -1px 0 #67444a}
+.pass-window canvas{display:block;width:100%;height:clamp(260px,53vh,674px)}
+.pass-glass{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 42px #050413aa;background:linear-gradient(116deg,transparent 17%,#fff5cd10 17.1% 26%,transparent 26.1% 27%,#fff5cd0a 27.1% 31%,transparent 31.1%),linear-gradient(transparent 62%,#060719d9)}
+.pass-sign{position:absolute;left:5%;top:6%;color:#ffe7c8;text-shadow:0 1px 6px #160c17}
+.pass-verse{position:absolute;left:4%;right:4%;bottom:8%;text-align:center;font:clamp(18px,2vw,29px)/1.32 Georgia,serif;color:#ffeacf;text-shadow:0 2px 6px #140b0b}
+.pass-board,.pass-board label{display:flex;align-items:center;justify-content:center;gap:16px}
+.pass-board{padding:14px 8px 0;justify-content:space-around;min-height:60px}
+.pass-board label{flex:1;max-width:680px;font:12px monospace;text-transform:uppercase;letter-spacing:.09em}
+.pass-board input{flex:1;min-width:0;width:100%;accent-color:#ffc189;cursor:pointer;height:36px}
+#folded-pass .pass-run,#folded-pass .pass-back{min-height:42px;min-width:42px}
+#folded-pass .pass-run{border-radius:50%;border:1px solid #e7ae89}
+#folded-pass.aboard .pass-close{background:#130f1cc2;border-radius:50%;right:22px;top:21px}
+@media(max-width:760px){
+ #home .bird-0{left:20%;top:calc(var(--art)*.32);width:53px}
+ .ticket-head{font-size:10px;letter-spacing:.045em}
+ .ticket-head b{font-size:13px}
+ #folded-pass p{font-size:17px}
+ .pass-board{flex-wrap:wrap;gap:4px 10px;padding:8px;justify-content:space-between}
+ .pass-board label{order:-1;flex:0 0 100%;gap:8px;font-size:10px}
+ .pass-sign{font-size:10px}
+ .pass-window canvas{height:min(56dvh,490px)}
+ #folded-pass.aboard .pass-close{right:16px;top:16px}
+}
+#folded-pass .ticket-stamps button[aria-pressed=true] svg{animation:stamp-down .42s .13s both}
+@keyframes stamp-down{0%{opacity:0;transform:scale(1.9) rotate(25deg)}65%{opacity:1;transform:scale(.88) rotate(-7deg)}100%{transform:none}}
+#folded-pass.aboard .pass-window{animation:window-out .68s cubic-bezier(.15,.83,.3,1) both}
+@keyframes window-out{from{clip-path:inset(0 48% round 25px);opacity:.2}to{clip-path:inset(0 round 25px);opacity:1}}
+main #blackwing-series{scroll-margin-top:10px}
