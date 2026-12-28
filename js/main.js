@@ -48,9 +48,12 @@ const topBtn=$('#top-button');window.addEventListener('scroll',()=>topBtn.classL
 let scene=0;
 const scenes=[...document.querySelectorAll('.scene')];
 function changeScene(by){
+ const names=['Алая луна',document.documentElement.classList.contains('winter')?'Зимняя ночь':'Чёрное крыло','Среди обломков','Тишина'];
  scene=(scene+by+scenes.length)%scenes.length;
  scenes.forEach((img,i)=>{img.classList.toggle('selected',scene===i);img.setAttribute('aria-hidden',scene!==i)});
- $('#sceneName').textContent=[document.documentElement.classList.contains('winter')?'01  /  Зимняя ночь':'01  /  Чёрное крыло','02  /  Среди обломков','03  /  Тишина'][scene];
+ $('#sceneName').textContent='0'+(scene+1)+'  /  '+names[scene];
+ $('#home').dataset.cover=scene;
+ document.querySelectorAll('.previews button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===scene)));
 }
 $('#prevScene').onclick=()=>changeScene(-1);$('#nextScene').onclick=()=>changeScene(1);
 const wind=$('#motion-toggle');

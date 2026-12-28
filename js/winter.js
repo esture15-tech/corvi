@@ -4,14 +4,14 @@
   const place = HOME ? HOME.querySelector('.subtitle') : document.querySelector('.title .contents');
   if (!place) return;
   const offset = 3 * 3600000;
-  const mainArt = HOME?.querySelector('.scene');
+  const mainArt = HOME?.querySelector('.seasonal') || HOME?.querySelector('.scene');
   const oldArt = mainArt && [mainArt.getAttribute('src'), mainArt.alt];
   const wind = document.querySelector('#motion-toggle');
   const clock = document.createElement('div');
   clock.className = 'winter-clock' + (HOME ? '' : ' winter-mini');
   clock.hidden = true;
   clock.innerHTML = '<div class="winter-label"></div><div class="winter-time" role="timer" aria-live="off"></div><div class="winter-wish" role="status"></div>';
-  if (HOME) place.after(clock);
+  if (HOME?.querySelector('.clock-slot')) HOME.querySelector('.clock-slot').append(clock);
   else place.before(clock);
   const title = clock.firstElementChild, timer = title.nextElementSibling, wish = clock.lastElementChild;
   const units = ['Дни','Часы','Минуты','Секунды'];
@@ -34,7 +34,7 @@
     const [src,alt] = enabled ? ['assets/winter-night.webp','Корви с золотой бумажной птицей и Blackwing у новогодней ели'] : oldArt;
     mainArt.src = src;
     mainArt.alt = alt;
-    if (mainArt.classList.contains('selected')) frame.textContent = enabled ? '01  /  Зимняя ночь' : '01  /  Чёрное крыло';
+    if (mainArt.classList.contains('selected')) frame.textContent = enabled ? '02  /  Зимняя ночь' : '02  /  Чёрное крыло';
     wind.setAttribute('aria-label', enabled ? 'Снегопад' : 'Анимация пепла');
     if (!enabled) {
       HOME.querySelectorAll('.solstice').forEach(el => el.remove());
