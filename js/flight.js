@@ -93,7 +93,7 @@
     const now=+home.dataset.cover;
     const selected=q('#home .scene.selected');
     if(old===now)return;
-    unfurl(selected,0,(now-old+4)%4===3);
+    unfurl(selected,0,(now-old+scenes.length)%scenes.length===scenes.length-1);
     rise(q('#sceneName'));
     old=now;
   },{attributes:true,attributeFilter:['data-cover']});

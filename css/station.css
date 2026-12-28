@@ -1,0 +1,179 @@
+/* Обложка «Ночной перрон» */
+html body>.topbar{background:#070e1dfa;border-color:#ffc17d44;gap:2vw;padding-inline:5.5vw}
+.topbar .brand{color:#ffebc5;letter-spacing:.2em}
+html body>.topbar nav a{color:#d9e3ee}
+html body>.topbar nav a:is(:hover,[aria-current]){color:#ffce85}
+html body>.topbar nav a:after,.page-thread{background:linear-gradient(90deg,#bd8241,#ffe1a3)}
+#home{--edge:6.4vw;--amber:#ffd197;--navy:#070f20;--soft:#bfcede;background:var(--navy);padding:62px var(--edge) clamp(150px,11vw,220px);min-height:clamp(650px,calc(100svh - 68px),69vw);gap:0;isolation:isolate}
+#home .landscape{background:#071021}
+#home .artwork{background:none;overflow:hidden}
+#home .artwork .scene:is(:first-child,.crimson){inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 34%;mask-image:none;transform:translate(var(--tilt,0px),var(--lift,0px)) scale(1.02);transition:opacity .66s,transform .52s ease-out}
+#home[data-cover="0"]::after,#home[data-cover="4"]::after{background:linear-gradient(0deg,#050c1b 0%,#060c1bf2 7%,#060c1bac 16%,transparent 33%),linear-gradient(90deg,#060d1dad,#070f20a3 24%,#070f2060 34%,transparent 49%)}
+#home .hero-copy{width:37.5vw;max-width:780px}
+#home .eyebrow,#home .subtitle{display:flex;align-items:center;color:var(--amber);gap:14px}
+#home .eyebrow{font:500 clamp(11px,.82vw,16px)/1.4 system-ui;letter-spacing:.18em;margin:0 0 clamp(15px,1.25vw,25px)}
+#home .eyebrow:before{width:clamp(32px,3vw,60px);height:1px;background:var(--amber)}
+#home .eyebrow i{width:6px;height:6px;transform:rotate(45deg);background:var(--amber)}
+#home h1{color:#fff3dc;margin:0 0 0 -.3%;width:92%;filter:drop-shadow(0 6px 18px #0005)}
+#home h1 path:nth-child(4){fill:#ff5b50}
+#home .subtitle{width:92%;white-space:nowrap;letter-spacing:.49em;font:normal clamp(13px,1.11vw,24px)/1.25 Georgia;letter-spacing:.49em;margin:clamp(10px,1vw,19px) 0 clamp(24px,2.1vw,42px)}
+#home .subtitle:after,#home .subtitle:before{content:'';display:block;flex:1;height:1px;background:linear-gradient(90deg,#f8bf70,#f8bf701c)}
+#home .subtitle:before{transform:scaleX(-1)}
+#home .intro{color:#f3f5ff;max-width:min(100%,21.6em);font:clamp(18px,1.44vw,32px)/1.45 Georgia,serif;text-wrap:pretty;margin:0 0 clamp(25px,2vw,40px);text-shadow:0 1px 5px #020711}
+#home .actions{gap:clamp(14px,1.4vw,27px);align-items:center}
+#home .actions .button{min-height:clamp(50px,3.55vw,66px);font:600 clamp(14px,1vw,19px)/1.3 system-ui;letter-spacing:.005em;padding:12px clamp(18px,1.7vw,34px);gap:14px;border:0}
+#home .actions #readHero{background:linear-gradient(110deg,#f1b975,#ffe4ab 52%,#efb879);color:#27190e;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+#home #readHero:hover{filter:brightness(1.11)}
+#home #readHero:focus-visible{clip-path:none}
+#home #readHero:after{font-size:1.55em}
+#home .actions #watch{background:none;color:#fff4db;clip-path:none;padding-inline:0;gap:11px}
+#home .actions #watch:before{display:none}
+#home #watch svg{box-sizing:border-box;padding:10px 8px 10px 11px;width:2.55em;height:2.55em;border-radius:50%;border:1px solid #ffdc9eb0;transition:.3s;color:#ffda99}
+#home #watch:hover svg{background:#ffcf80;color:#181121;box-shadow:0 0 23px #ffba5466}
+#home .ph-extras{display:flex;gap:clamp(14px,1.7vw,32px);margin-top:clamp(18px,1.8vw,32px)}
+#home .ph-extras a{display:flex;align-items:center;gap:9px;color:#c4d2e8;font:500 clamp(13px,.93vw,17px)/1.3 system-ui;text-decoration:none;transition:color .3s}
+#home .ph-extras a:hover{color:white}
+#home .ph-extras svg{color:#f0bb80}
+#home .baseline{bottom:clamp(22px,2.4vw,48px);align-items:center;flex-direction:row-reverse;gap:4vw}
+#home .frames{gap:1.1vw;align-items:center;position:relative;padding-top:27px}
+#home .frames>button{width:38px;height:43px;background:none;border:0;color:#ffdb9c}
+#home .frames>button:hover{background:#ffc6751a}
+#home .frames #sceneName{position:absolute;top:0;left:calc(38px + 1.1vw);right:calc(38px + 1.1vw);min-width:0;display:flex;align-items:center;gap:15px;white-space:nowrap;font:500 clamp(10px,.77vw,15px)/1.1 system-ui;letter-spacing:.18em;color:#ffda9d}
+#home .frames #sceneName:after{content:'';height:1px;background:linear-gradient(90deg,#ffdb9e77,#ffdb9e11);width:100%}
+#home .previews{gap:.9vw}
+#home .previews button{position:relative;width:clamp(66px,7.8vw,184px);aspect-ratio:1.92;opacity:.76;filter:saturate(.76);transition:.36s;box-shadow:none;border:1px solid #c9deff47;background-position:72% 36%}
+#home .previews button[aria-pressed=true],#home .previews button:hover{opacity:1;filter:none;border-color:#ffdc94;box-shadow:0 0 0 3px #0e1424,0 0 0 4px #f4be75;transform:none}
+#home .previews button:hover{transform:translateY(-3px)}
+#home .previews button[aria-pressed=true]:after{content:'';position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:#ffdb9a;transform:translateX(-50%) rotate(45deg);box-shadow:0 0 10px #e6ac64}
+#home .winter-clock{width:clamp(240px,22vw,430px)}
+#home .winter-label{color:var(--amber);font:500 clamp(10px,.77vw,15px)/1.4 system-ui;letter-spacing:.13em}
+#home .winter-time{margin-top:10px}
+#home .winter-time b{font-size:clamp(29px,2.6vw,54px);color:#fff1d6}
+#home .winter-time small{color:#b6cadd;font-size:clamp(10px,.71vw,14px)}
+#home .down{font:italic 20px Georgia;letter-spacing:0;text-transform:none;color:var(--amber)}
+#home .down span{font-size:1em}
+.platform-controls{position:absolute;top:4%;right:4%;display:flex;gap:12px;align-items:center;z-index:5}
+.platform-controls button,#home .whistle{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;background:#070e1cd4;color:#ffdeaa;min-height:44px;border:1px solid #f9cf8f66;font:500 clamp(13px,.84vw,16px)/1.3 system-ui;padding:0 15px;border-radius:2px;transition:background .3s,border-color .3s}
+.platform-controls button:hover,#home .whistle:hover{border-color:#ffcf87;background:#242938}
+.platform-controls .vista{padding:0;width:44px}
+.birds-pass b{font:500 1em/1.3 monospace;white-space:nowrap}
+.birds-pass svg{width:28px}
+#home .bird-0{left:52%;top:30%;width:clamp(55px,5vw,110px)}
+#home .bird-0 svg{filter:drop-shadow(0 0 7px #ffe2a978) drop-shadow(0 0 22px #ffb45688)}
+#home .bird-0.bird-found svg{filter:saturate(.3)}
+#home .bird-0.here svg{scale:1.5;filter:drop-shadow(0 0 18px #ffe079)}
+#home .bird-0.here:after{content:'Нажми на птицу';white-space:nowrap;position:absolute;top:128%;padding:7px 10px;background:#070e1d;color:#ffdeaa;font:14px system-ui;transform:rotate(12deg)}
+#home .weather,#home .cue{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#home .cue{z-index:4}
+#home .weather canvas{width:100%;height:100%;display:block}
+#home .weather :is(.vapor,.light-beam),#home .whistle{position:absolute;translate:-50% -50%;transition:opacity .5s}
+#home .light-beam{width:16%;aspect-ratio:1;background:radial-gradient(closest-side,#fffbdc 0%,#ffb74c90 9%,#ffae3828 40%,transparent 100%);animation:lamp-breathe 3s alternate ease-in-out infinite}
+#home .vapor{width:15%;aspect-ratio:1.65;background:radial-gradient(closest-side,#e3f6ff66,transparent);animation:breath 5s infinite linear}
+@keyframes lamp-breathe{from{scale:.75;opacity:.55}to{scale:1.22;opacity:1}}
+@keyframes breath{0%{scale:.2;opacity:0}23%{opacity:1}100%{scale:1.7;opacity:0;transform:translate(31%,-32%)}}
+#home .whistle{border-radius:50%;padding:0;pointer-events:auto;background:#040e22c2;border-color:#ffe8b7b0;width:44px;min-height:44px;box-shadow:0 0 0 5px #f8c77920;animation:signal 3.2s ease-out infinite}
+@keyframes signal{0%,30%{box-shadow:0 0 0 0 #f8c77970}80%,100%{box-shadow:0 0 0 17px #f8c77900}}
+#home .whistle span{pointer-events:none;position:absolute;opacity:0;top:110%;background:#030d1cda;padding:6px 10px;white-space:nowrap;transition:opacity .3s}
+#home .whistle:is(:hover,:focus-visible,[aria-pressed=true]) span{opacity:1}
+#home .whistle[aria-pressed=true]{color:#241914;background:#ffdc92}
+#home.calling .light-beam{scale:1.7;opacity:1;animation:none}
+#home:not([data-cover="0"]) :is(.vapor,.light-beam,.cue),#home[data-cover="0"] :is(.dust,.flight-air){display:none}
+#home.view-only .hero-copy,#home.view-only .baseline,#home.view-only .birds-pass,#home.view-only .fold-bird,#home.view-only .cue,#home.view-only::after{opacity:0;pointer-events:none;visibility:hidden}
+#home.view-only .hero-copy{animation:none}
+#home.view-only .vista{opacity:.68}
+#home .hero-copy,#home .baseline,#home:after{transition:opacity .35s}
+#home.flight-far .weather *{animation-play-state:paused!important}
+@media(min-width:1031px) and (max-width:1250px){html body>.topbar{padding-inline:3%;gap:1.3vw}html body>.topbar nav{gap:1.2vw}}
+@media(min-width:761px) and (max-width:1180px){
+ #home{--edge:4vw;padding-top:68px;padding-bottom:145px}
+ #home .hero-copy{width:42vw}
+ #home .actions .button{padding-inline:13px;font-size:13px;gap:7px;min-height:45px}
+ #home .actions #watch{gap:6px}
+ #home .ph-extras{gap:12px}
+ #home .ph-extras a{font-size:12px;gap:6px}
+ #home .frames>button{width:28px}
+ #home .frames #sceneName{left:calc(28px + 1.1vw);right:calc(28px + 1.1vw)}
+ #home .artwork .scene:is(:first-child,.crimson){object-position:63% 34%}
+ #home .bird-0{left:48%;top:24%}
+ #home .baseline{gap:2vw}
+ #home .intro{font-size:clamp(17px,1.8vw,20px)}
+}
+@media(min-width:761px) and (max-width:960px){
+ #home .actions{gap:12px}
+ #home .actions .button{font-size:12px;gap:6px;padding:8px 11px}
+ #home .actions #watch svg{padding:7px 5px 7px 8px}
+ #home .bird-0{top:18%}
+ #home .ph-extras a{font-size:12px}
+ #home .artwork .scene:is(:first-child,.crimson){object-position:64% 34%}
+ #home .whistle{display:none}
+}
+@media(max-width:760px){
+ html body>.topbar{height:58px}
+ #home,#home:has(.seasonal.selected){--edge:5vw;--art:min(101vw,530px);padding:calc(var(--art) - 74px) var(--edge) 24px;min-height:0}
+ #home:has(.seasonal.selected){padding-top:var(--art)}
+ #home .artwork{height:var(--art);mask-image:linear-gradient(black 63%,transparent 100%)}
+ #home .artwork .scene:is(:first-child,.crimson){object-position:81% 34%}
+ #home .hero-copy{text-align:center;width:100%}
+ #home h1{width:min(72vw,392px);margin:auto}
+ #home .eyebrow{display:none}
+ #home .subtitle{width:min(74vw,390px);margin:7px auto 16px;font-size:11px;letter-spacing:.35em;gap:8px}
+ #home .intro{font-size:clamp(16px,4.2vw,20px);line-height:1.38;margin:0 auto 17px;text-wrap:balance;max-width:390px}
+ #home .actions{gap:12px;flex-wrap:wrap}
+ #home .actions .button{min-height:44px;font-size:clamp(12px,3.2vw,15px);gap:8px;padding:9px 13px;flex:0 0 auto}
+ #home .actions #watch{gap:7px}
+ #home #watch svg{width:28px;height:28px;padding:6px 5px 6px 7px}
+ #home .ph-extras{flex-direction:row;gap:16px;margin-top:12px}
+ #home .ph-extras a{font-size:12px;gap:6px;min-height:34px}
+ #home .ph-extras svg{width:17px}
+ #home .weather,#home .cue{height:var(--art);mask-image:linear-gradient(black 72%,transparent)}
+ #home .platform-controls{top:12px;left:4%;right:4%;justify-content:space-between}
+ #home .platform-controls button{min-height:40px;padding-inline:9px;gap:7px}
+ #home .platform-controls .vista{width:40px}
+ #home .birds-pass span{display:none}
+ #home .bird-0{left:22%;top:calc(var(--art)*.34);width:53px}
+ #home .bird-0.here:after{font-size:11px}
+ #home .whistle{width:38px;min-height:38px}
+ #home .whistle span{font-size:11px;left:-18px}
+ #home .baseline{margin-top:22px;gap:25px;flex-direction:column}
+ #home .frames{gap:2.4vw;width:100%;max-width:500px;justify-content:center;padding-top:21px}
+ #home .frames #sceneName{min-width:0;gap:10px;font-size:10px;justify-content:center;left:0;right:0}
+ #home .frames #sceneName:before{content:'';flex:1;background:linear-gradient(90deg,transparent,#ffdb9e77);height:1px}
+ #home .frames #sceneName:after{flex:1}
+ #home .frames>button{width:6vw;height:42px}
+ #home .frame-stack{flex:1;display:block}
+ #home .previews{gap:2.3vw}
+ #home .previews button{width:auto;min-width:0;flex:1;aspect-ratio:1.28}
+ #home .winter-clock{width:clamp(235px,64vw,295px)}
+ #home .winter-time b{font-size:24px}
+ #home.view-only .artwork{mask-image:none}
+}
+@media(max-width:385px){
+ #home .actions{gap:9px}
+ #home .actions .button{font-size:11px;gap:4px;padding-inline:9px}
+ #home .actions #watch{gap:5px}
+ #home .ph-extras{gap:12px}
+ #home .ph-extras a{font-size:11px}
+}
+#home .night-express{position:absolute;left:100%;bottom:0;display:none;pointer-events:none;z-index:2;gap:6px;opacity:.97;filter:drop-shadow(0 -3px 20px #111424);mask-image:linear-gradient(black 42%,transparent 100%)}
+#home.calling .night-express{display:flex;animation:night-pass 6.1s .38s linear both}
+.night-express i{display:block;width:48vw;height:clamp(150px,13vw,260px);background:#040916;position:relative;border-radius:20px 20px 0 0;border-top:4px solid #22273c;box-shadow:inset 0 6px #090e18,inset 0 7px #965d45}
+.night-express i:first-child{border-top-left-radius:90px}
+.night-express i:before{content:'';position:absolute;inset:15% 6% 52%;background:repeating-linear-gradient(90deg,transparent 0 7%,#090f1d 7% 9%,#151628 9% 10%),linear-gradient(0deg,#733235,#f3a761 68%,#ffdfa8);opacity:.95}
+.night-express i:after{content:'';position:absolute;inset:52% 0 auto;height:3px;background:#a9563f}
+@keyframes night-pass{from{transform:none}to{transform:translateX(calc(-100% - 102vw))}}
+#home .whistle[aria-pressed=true]:before{content:'';position:absolute;inset:0;background:#ffdc92;border-radius:50%}
+#home .whistle[aria-pressed=true]:after{content:'';position:absolute;width:12px;height:12px;background:#231821}
+#home .cue{overflow:visible}
+#home:has(.scene:first-child.selected) .artwork{transition:translate .18s ease-out}
+#home .scene:first-child.selected{animation:arrival 1.8s cubic-bezier(.2,.62,.22,1) both}
+@keyframes arrival{from{scale:1.09;filter:brightness(.63)}to{scale:1;filter:none}}
+#home .eyebrow:before{transform-origin:left;animation:station-draw .85s both}
+@keyframes station-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(min-width:761px) and (max-width:960px){#home .whistle{display:inline-flex;left:47%!important;top:69%!important;width:36px;min-height:36px}}
+@media(max-width:760px){
+ #home.view-only{padding:0!important;height:var(--art)}
+ #home.view-only .hero-copy,#home.view-only .baseline{display:none}
+ #home .night-express{top:calc(var(--art)*.64);bottom:auto;height:calc(var(--art)*.2);mask-image:linear-gradient(black 35%,transparent)}
+ #home .night-express i{height:100%;border-radius:8px 8px 0 0}
+ #home .whistle{margin-top:-17px}
+}

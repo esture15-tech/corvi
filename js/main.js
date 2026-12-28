@@ -48,7 +48,7 @@ const topBtn=$('#top-button');window.addEventListener('scroll',()=>topBtn.classL
 let scene=0;
 const scenes=[...document.querySelectorAll('.scene')];
 function changeScene(by){
- const names=['Алая луна',document.documentElement.classList.contains('winter')?'Зимняя ночь':'Чёрное крыло','Среди обломков','Тишина'];
+ const names=['Ночной перрон',document.documentElement.classList.contains('winter')?'Зимняя ночь':'Чёрное крыло','Среди обломков','Тишина','Алая луна'];
  scene=(scene+by+scenes.length)%scenes.length;
  scenes.forEach((img,i)=>{img.classList.toggle('selected',scene===i);img.setAttribute('aria-hidden',scene!==i)});
  $('#sceneName').textContent='0'+(scene+1)+'  /  '+names[scene];
