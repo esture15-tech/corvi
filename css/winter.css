@@ -91,4 +91,4 @@
  .winter .hero .baseline{margin-top:14px;padding-top:5px}
 }
 @media(max-width:370px){.winter .hero .actions .button{font-size:13px;padding:9px 5px}}
-@media(prefers-reduced-motion:reduce){.winter .dust{display:none}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion="on"]).winter .dust{display:none}}

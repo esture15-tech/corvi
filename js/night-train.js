@@ -32,8 +32,7 @@
     </div></div>`;
   document.body.append(dialog);
   const el=s=>dialog.querySelector(s), paper=el('.pass-paper'),ride=el('.pass-stage'),title=el('h2'),action=el('.pass-go'),verse=el('.pass-verse'),slider=el('input'),run=el('.pass-run');
-  const media=matchMedia('(prefers-reduced-motion: reduce)');
-  const still=()=>document.body.classList.contains('no-motion')||media.matches;
+  const still=()=>document.body.classList.contains('no-motion');
   const buttons=stories.map((s,i)=>{
     const b=document.createElement('button');b.className='fold-bird bird-'+i;b.type='button';
     b.setAttribute('aria-label','Бумажная птица · '+s.title);b.setAttribute('aria-haspopup','dialog');
@@ -190,5 +189,5 @@
   run.onclick=()=>toggle(!running);
   document.addEventListener('visibilitychange',()=>{if(running)toggle(true)});
   window.addEventListener('resize',()=>{if(!ride.hidden)draw()});
-  media.addEventListener?.('change',()=>{if(!ride.hidden){run.hidden=still();if(still())stop()}});
+  window.addEventListener('corvi:motion',()=>{if(!ride.hidden){run.hidden=still();if(still())stop()}});
 })();

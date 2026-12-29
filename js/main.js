@@ -56,13 +56,46 @@ function changeScene(by){
  document.querySelectorAll('.previews button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===scene)));
 }
 $('#prevScene').onclick=()=>changeScene(-1);$('#nextScene').onclick=()=>changeScene(1);
-const wind=$('#motion-toggle');
-function motion(on){
- document.body.classList.toggle('no-motion',!on);wind.setAttribute('aria-pressed',String(on));wind.title=on?'Остановить анимацию':'Включить анимацию';
-}
-let on=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-try{if(localStorage.getItem('corvi-wind')==='off')on=false}catch{}
-motion(on);wind.onclick=()=>{on=!on;motion(on);try{localStorage.setItem('corvi-wind',on?'on':'off')}catch{}};
+(() => {
+  const button = document.getElementById('motion-toggle');
+  const media = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = 'corvi-wind';
+  const read = () => { try { return localStorage.getItem(key) } catch { return null } };
+  let saved = read();
+  // A shared preview URL only affects this page. Only the button saves a preference.
+  let preview = new URL(location.href).searchParams.get('motion') === 'on';
+  function apply(){
+    const enabled = preview || saved === 'on' || (saved !== 'off' && !media.matches);
+    document.documentElement.dataset.motion = enabled ? 'on' : 'off';
+    document.body.classList.toggle('no-motion', !enabled);
+    button.setAttribute('aria-pressed',String(enabled));
+    button.setAttribute('aria-label','Анимации сайта');
+    button.title = (enabled ? 'Выключить' : 'Включить') + ' анимации' +
+      (!enabled && saved !== 'off' ? ' · в браузере включено уменьшение движения' : '');
+    const label=button.querySelector('span');
+    if(label) label.textContent = enabled ? 'Эффекты вкл.' : 'Эффекты выкл.';
+    window.dispatchEvent(new Event('corvi:motion'));
+  }
+  button.addEventListener('click',()=>{
+    saved = document.body.classList.contains('no-motion') ? 'on' : 'off';
+    if(preview){
+      preview = false;
+      const url = new URL(location.href);
+      url.searchParams.delete('motion');
+      try {history.replaceState(history.state,'',url.href)} catch {}
+    }
+    try {localStorage.setItem(key,saved)} catch {}
+    apply();
+  });
+  media.addEventListener?.('change',apply);
+  window.addEventListener('storage',e=>{
+    if(e.key===key || e.key===null){ saved=read();apply() }
+  });
+  window.addEventListener('pageshow',e=>{
+    if(e.persisted){ saved=read();apply() }
+  });
+  apply();
+})();
 for(let i=0;i<24;i++){
  const p=document.createElement('i');p.style.cssText='left:'+Math.random()*110+'%;width:'+(1+Math.random()*3)+'px;animation-duration:'+(10+Math.random()*22)+'s;animation-delay:-'+Math.random()*32+'s';$('.dust').append(p)
 }

@@ -38,7 +38,7 @@ main>section[tabindex="-1"]:focus,#blackwing-series[tabindex="-1"]:focus{outline
 @keyframes curtain-in{from{opacity:0}to{opacity:1}}
 .flight-far :is(.flight-air i,.dust i,.fold-bird svg){animation-play-state:paused!important}
 @media(max-width:760px){#home .flight-air{height:var(--art)}.flight-air i:nth-child(2n){display:none}}
-@media(prefers-reduced-motion:reduce){.flight-air,#paper-cut.take{display:none!important}html{scroll-behavior:auto!important}body *,body *:before,body *:after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion="on"]) :is(.flight-air,#paper-cut.take){display:none!important}html:not([data-motion="on"]){scroll-behavior:auto!important}html:not([data-motion="on"]) body *,html:not([data-motion="on"]) body *:before,html:not([data-motion="on"]) body *:after{animation:none!important;transition:none!important}}
 .no-motion .flight-air,.no-motion #paper-cut.take{display:none}
 html:has(body.no-motion){scroll-behavior:auto!important}
 .no-motion *,.no-motion *:before,.no-motion *:after{animation:none!important;transition:none!important}

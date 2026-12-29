@@ -1,8 +1,7 @@
 (() => {
   const home=document.getElementById('home'), q=s=>home.querySelector(s);
   const sceneArt=q('.scene'), pass=q('.birds-pass'), vista=q('.vista'), sound=q('.whistle');
-  const media=matchMedia('(prefers-reduced-motion: reduce)');
-  const still=()=>document.body.classList.contains('no-motion')||media.matches;
+  const still=()=>document.body.classList.contains('no-motion');
   const birds=Array.from(document.querySelectorAll('.fold-bird'));
   const found=b=>b.classList.contains('bird-found');
   if(birds.length===3){
@@ -144,8 +143,7 @@
   if('ResizeObserver' in window)new ResizeObserver(fit).observe(weather);
   addEventListener('resize',fit);
   addEventListener('pageshow',sync);
-  media.addEventListener?.('change',sync);
+  window.addEventListener('corvi:motion',sync);
   document.addEventListener('visibilitychange',sync);
-  document.getElementById('motion-toggle').addEventListener('click',sync);
   intro.textContent=lines[0];fit();sync();
 })();

@@ -105,7 +105,7 @@
  .desk-last small{font-size:12px;max-width:9ch}
  .desk-links a{font-size:15px}
 }
-@media(prefers-reduced-motion:reduce){.desk-pin span::before{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion="on"]) .desk-pin span::before{animation:none!important}}
 .no-motion .desk-pin span::before{animation:none}
 
 .desk-away :is(.sunbeam,.desk-motes i,.desk-pin span::before){animation-play-state:paused}

@@ -89,7 +89,7 @@
 @keyframes ph-ring{0%,20%{opacity:.75;transform:scale(1)}80%,100%{opacity:0;transform:scale(2.2)}}
 @keyframes ph-dawn{0%{opacity:0;filter:brightness(1.6)}100%{opacity:1;filter:none}}
 :is(.no-motion #phonotheque,#phonotheque.ph-away) :is(*,*:before){animation:none!important}
-@media(prefers-reduced-motion:reduce){#phonotheque :is(*,*:before){animation:none!important}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion="on"]) #phonotheque :is(*,*:before){animation:none!important}}
 @media(max-width:1120px){
  #home .ph-extras{gap:8px 14px}
  .ph-card{gap:10px}.ph-pic{width:66px;background-size:cover}.ph-in b{font-size:17px}

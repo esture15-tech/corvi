@@ -39,7 +39,7 @@ body:before{display:none}::selection{background:#983947;color:white}a:focus-visi
 .hero{min-height:0;display:block;padding:clamp(280px,86vw,440px) 6vw 26px}
 .hero:after{background:linear-gradient(0deg,#101018 0%,#101018e6 29%,transparent 61%)}.hero-copy{width:100%}.artwork{width:100%;right:0;height:clamp(415px,119vw,628px);mask-image:none}.scene{object-position:center 13%;mask-image:linear-gradient(black 55%,transparent 97%)}.landscape{background:#12111a}.landscape:after{display:none}.pines{display:none}
 .hero .eyebrow{display:none}.hero h1{font-size:clamp(72px,21vw,128px);margin:0 0 8px;line-height:1}.subtitle{font-size:12px;letter-spacing:.42em;margin:0 0 18px 3px}.hero .intro{font-size:17px;line-height:1.55;margin-bottom:24px;max-width:29em}.actions{gap:9px}.hero .actions .button{min-height:48px;flex:auto;padding:10px 12px}.baseline{position:relative;inset:auto;margin-top:27px;border-top:1px solid var(--line);padding-top:18px}.down{display:none}.frames{width:100%;justify-content:space-between;gap:5px}.frames span{min-width:0}.section-head{margin-bottom:24px}.section-head h2{font-size:clamp(32px,8.5vw,47px);overflow-wrap:anywhere}.section-head span{letter-spacing:.1em;font-size:11px}.section-head span:before{width:27px}.section{padding-block:52px}.world-grid article,.traits-grid article,.person-copy,.notebook,.quote-band,.timeline-detail{padding:20px}.profile-facts{grid-template-columns:1fr 1fr}.profile-facts dd{overflow-wrap:anywhere}.gallery-grid{grid-template-columns:1fr 1fr;gap:8px}.gallery-item.wide{grid-column:span 2}.gallery-item span{font-size:10px;padding:8px}.timeline-node{padding:15px 10px}.timeline-node b{font-size:15px}.quote-band{font-size:20px}footer{display:flex;gap:12px}.split{grid-template-columns:1fr;gap:14px}}
-@media(prefers-reduced-motion:reduce){.dust{display:none}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion="on"]) .dust{display:none}}
 .no-motion .dust{display:none}
 
 /* Long-form manuscript progress and new act frames */
@@ -212,7 +212,7 @@ body:has(.lightbox[open]){overflow:hidden}
  .corvi-scenes a{font-size:15px}
  .lightbox .viewer{gap:6px;font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html:not([data-motion="on"]){scroll-behavior:auto}html:not([data-motion="on"]) *,html:not([data-motion="on"]) *::before,html:not([data-motion="on"]) *::after{transition:none!important;animation:none!important}}
 
 #continue[hidden]{display:none}
 .continuation{padding:26px 4%;background:linear-gradient(100deg,#191821,#2a2129);border-bottom:1px solid var(--line)}

@@ -1,7 +1,7 @@
 (() => {
   const q = s=>document.querySelector(s), list=s=>Array.from(document.querySelectorAll(s));
   const home=q('#home'), body=document.body, reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const still=()=>body.classList.contains('no-motion')||reduced.matches;
+  const still=()=>body.classList.contains('no-motion');
   const ease='cubic-bezier(.16,.76,.22,1)';
   function tween(el,frames,duration=510,delay=0){
     if(!el?.animate||still())return;
@@ -17,7 +17,17 @@
   }
   const watch=(el,fn,opts)=>{if(!el||!('MutationObserver' in window))return;new MutationObserver(fn).observe(el,opts)};
   if(!home){
-    try{if(localStorage.getItem('corvi-wind')==='off')body.classList.add('no-motion')}catch{}
+    function readerMotion(){
+      let saved;
+      try{saved=localStorage.getItem('corvi-wind')}catch{}
+      const enabled=saved==='on'||(saved!=='off'&&!reduced.matches);
+      document.documentElement.dataset.motion=enabled?'on':'off';
+      body.classList.toggle('no-motion',!enabled);
+    }
+    readerMotion();
+    reduced.addEventListener?.('change',readerMotion);
+    window.addEventListener('storage',readerMotion);
+    window.addEventListener('pageshow',readerMotion);
     let chapter=Number(body.dataset.ch);
     function page(){
       const n=Number(body.dataset.ch),dir=n<chapter?-1:1;
@@ -30,11 +40,7 @@
     page();window.addEventListener('hashchange',page);
     return;
   }
-  const wind=q('#motion-toggle');
-  const label=()=>wind.setAttribute('aria-label','Анимации сайта');
-  label();
-  wind.addEventListener('click',()=>{
-    label();
+  window.addEventListener('corvi:motion',()=>{
     if(still()){
       list('main *').forEach(el=>el._flight?.cancel());
       home.style.removeProperty('--tilt');home.style.removeProperty('--lift');
@@ -106,7 +112,7 @@
     rail.style.translate=still()?'none':'0 '+Math.max(0,Math.min(86,-dist*.13))+'px';
   }
   window.addEventListener('scroll',()=>{if(!pending&&scrollY<home.offsetHeight+250){pending=true;requestAnimationFrame(drift)}},{passive:true});
-  wind.addEventListener('click',drift);reduced.addEventListener?.('change',drift);
+  window.addEventListener('corvi:motion',drift);
   if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(events=>events.forEach(e=>{
       if(!e.isIntersecting)return;

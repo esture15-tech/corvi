@@ -28,7 +28,7 @@
     one('.previews').append(b);
   });
   changeScene(0);
-  const reduce=()=>document.body.classList.contains('no-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce=()=>document.body.classList.contains('no-motion');
   cover.addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse'||reduce())return;
     const rect=cover.getBoundingClientRect();

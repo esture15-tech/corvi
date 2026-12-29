@@ -177,3 +177,20 @@ html body>.topbar nav a:after,.page-thread{background:linear-gradient(90deg,#bd8
  #home .night-express i{height:100%;border-radius:8px 8px 0 0}
  #home .whistle{margin-top:-17px}
 }
+
+/* Состояние эффектов видно, даже когда движение отключено. */
+html body>.topbar #motion-toggle{
+  position:relative;right:auto;bottom:auto;display:inline-flex;justify-content:center;align-items:center;
+  gap:8px;flex-shrink:0;opacity:1;color:#c6eee9;border-color:#94d1c266;
+  font:500 12px/1.2 system-ui;white-space:nowrap;
+}
+#motion-toggle span{display:none}
+html body>.topbar #motion-toggle[aria-pressed=false]{background:#35222a;color:#ffda99;border-color:#f5b361a6}
+#motion-toggle[aria-pressed=false] svg{opacity:.76}
+#motion-toggle[aria-pressed=false] svg .off-stroke{display:block}
+#motion-toggle[aria-pressed=true] svg .off-stroke{display:none}
+html body>.topbar #motion-toggle:hover{border-color:#ffdb97;color:white;background:#2c3545}
+@media(min-width:1450px),(min-width:400px) and (max-width:1030px){
+  html body>.topbar #motion-toggle{width:auto!important;padding:0 12px;border-radius:22px}
+  #motion-toggle span{display:inline}
+}
